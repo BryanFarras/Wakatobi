@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cp6b7dp1higx3"]
+[gd_scene format=3 uid="uid://cp6b7dp1higx3"]
 
 [ext_resource type="Script" uid="uid://dr7m7xohkpr00" path="res://src/minigames/cooking/cooking_system.gd" id="1_cooking"]
 [ext_resource type="Texture2D" uid="uid://33rmqebqnruh" path="res://assets/Illustration/Cooking Minigame/Kapeo step 1.png" id="2_k2rfm"]
@@ -80,7 +80,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="CookingSystem" type="Control"]
+[node name="CookingSystem" type="Control" unique_id=1359227899]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,7 +89,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cooking")
 
-[node name="BackgroundPanel" type="Panel" parent="."]
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=1389156319]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,7 +98,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kitchen_bg")
 
-[node name="TitleBar" type="HBoxContainer" parent="."]
+[node name="TitleBar" type="HBoxContainer" parent="." unique_id=174560642]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -109,36 +109,36 @@ offset_bottom = 60.0
 grow_horizontal = 2
 theme_override_constants/separation = 40
 
-[node name="Label" type="Label" parent="TitleBar"]
+[node name="Label" type="Label" parent="TitleBar" unique_id=1517996437]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.82, 0.6, 1)
 theme_override_font_sizes/font_size = 22
 text = "DAPUR WAKATOBI (CULINARY SIMULATION)"
 
-[node name="Tabs" type="HBoxContainer" parent="TitleBar"]
+[node name="Tabs" type="HBoxContainer" parent="TitleBar" unique_id=1456988146]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 10
 
-[node name="BtnPrep" type="Button" parent="TitleBar/Tabs"]
+[node name="BtnPrep" type="Button" parent="TitleBar/Tabs" unique_id=2040340371]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tab_active")
 text = "Prep Station"
 
-[node name="BtnCook" type="Button" parent="TitleBar/Tabs"]
+[node name="BtnCook" type="Button" parent="TitleBar/Tabs" unique_id=841957772]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
 text = "Cooking Station"
 
-[node name="BtnServe" type="Button" parent="TitleBar/Tabs"]
+[node name="BtnServe" type="Button" parent="TitleBar/Tabs" unique_id=766916037]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
 text = "Serving Station"
 
-[node name="MainContainer" type="Control" parent="."]
+[node name="MainContainer" type="Control" parent="." unique_id=358871310]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,7 +150,7 @@ offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PrepStation" type="Control" parent="MainContainer"]
+[node name="PrepStation" type="Control" parent="MainContainer" unique_id=1569064601]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -158,7 +158,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SelectionPanel" type="VBoxContainer" parent="MainContainer/PrepStation"]
+[node name="SelectionPanel" type="VBoxContainer" parent="MainContainer/PrepStation" unique_id=6585475]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -175,19 +175,19 @@ grow_vertical = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="Title" type="Label" parent="MainContainer/PrepStation/SelectionPanel"]
+[node name="Title" type="Label" parent="MainContainer/PrepStation/SelectionPanel" unique_id=2146789570]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
 theme_override_font_sizes/font_size = 24
 text = "Pilih Hidangan yang Ingin Dimasak:"
 horizontal_alignment = 1
 
-[node name="Btns" type="HBoxContainer" parent="MainContainer/PrepStation/SelectionPanel"]
+[node name="Btns" type="HBoxContainer" parent="MainContainer/PrepStation/SelectionPanel" unique_id=947677461]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="BtnKasuami" type="Button" parent="MainContainer/PrepStation/SelectionPanel/Btns"]
+[node name="BtnKasuami" type="Button" parent="MainContainer/PrepStation/SelectionPanel/Btns" unique_id=1148794685]
 custom_minimum_size = Vector2(240, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
@@ -195,7 +195,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gold_panel")
 text = "KASUAMI
 (Singkong Kukus Kerucut)"
 
-[node name="BtnParende" type="Button" parent="MainContainer/PrepStation/SelectionPanel/Btns"]
+[node name="BtnParende" type="Button" parent="MainContainer/PrepStation/SelectionPanel/Btns" unique_id=2008123422]
 custom_minimum_size = Vector2(240, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
@@ -203,7 +203,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gold_panel")
 text = "SUP PARENDE
 (Sop Asam Pedas Kakaktua)"
 
-[node name="KasuamiPrep" type="VBoxContainer" parent="MainContainer/PrepStation"]
+[node name="KasuamiPrep" type="VBoxContainer" parent="MainContainer/PrepStation" unique_id=1746387770]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -212,17 +212,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="KapeoPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep"]
+[node name="KapeoPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep" unique_id=940643289]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KapeoStep1" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel"]
+[node name="KapeoStep1" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel" unique_id=2077533144]
 position = Vector2(545.9968, 243.37503)
 scale = Vector2(0.6899576, 0.68995744)
 texture = ExtResource("2_k2rfm")
 
-[node name="MoistureBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel"]
+[node name="MoistureBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel" unique_id=1910921918]
 custom_minimum_size = Vector2(400, 24)
 layout_mode = 1
 anchors_preset = 8
@@ -237,7 +237,7 @@ grow_horizontal = 2
 grow_vertical = 2
 value = 100.0
 
-[node name="QteBar" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel"]
+[node name="QteBar" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel" unique_id=1032388629]
 custom_minimum_size = Vector2(300, 24)
 layout_mode = 1
 anchors_preset = 8
@@ -252,7 +252,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.12, 0.12, 0.15, 1)
 
-[node name="TargetZone" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel/QteBar"]
+[node name="TargetZone" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel/QteBar" unique_id=1409391111]
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -264,7 +264,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.2, 0.75, 0.4, 0.7)
 
-[node name="QteCursor" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel/QteBar"]
+[node name="QteCursor" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel/QteBar" unique_id=1477234076]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -272,7 +272,7 @@ offset_right = 10.0
 grow_vertical = 2
 color = Color(0.9, 0.8, 0.2, 1)
 
-[node name="BtnSqueeze" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel"]
+[node name="BtnSqueeze" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KapeoPanel" unique_id=994346942]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -289,17 +289,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_button_action")
 icon = ExtResource("3_jel7s")
 icon_alignment = 1
 
-[node name="HangaHangaPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep"]
+[node name="HangaHangaPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep" unique_id=325285826]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HangaHangaStep2" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel"]
+[node name="HangaHangaStep2" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel" unique_id=1819426296]
 position = Vector2(545.7758, 244.125)
 scale = Vector2(0.68836343, 0.68836343)
 texture = ExtResource("4_5inl3")
 
-[node name="GrindArea" type="Panel" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel"]
+[node name="GrindArea" type="Panel" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel" unique_id=885291902]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -314,7 +314,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cooking_board")
 
-[node name="TextureRect" type="TextureRect" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel/GrindArea"]
+[node name="TextureRect" type="TextureRect" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel/GrindArea" unique_id=1415888260]
 layout_mode = 0
 offset_left = -8.0
 offset_top = -4.0
@@ -323,7 +323,7 @@ offset_bottom = 302.0
 texture = ExtResource("4_jel7s")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel/GrindArea"]
+[node name="Label" type="Label" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel/GrindArea" unique_id=1081431861]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -338,7 +338,7 @@ DI AREA INI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FinenessBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel"]
+[node name="FinenessBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/HangaHangaPanel" unique_id=141960878]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -352,16 +352,16 @@ offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="KaloliPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep"]
+[node name="KaloliPanel" type="Control" parent="MainContainer/PrepStation/KasuamiPrep" unique_id=1402223556]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="KaloliStep3" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="KaloliStep3" type="Sprite2D" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=826755954]
 position = Vector2(545.9697, 244.12503)
 scale = Vector2(0.68903136, 0.68836343)
 texture = ExtResource("6_g2dan")
 
-[node name="MoldContainer" type="Panel" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="MoldContainer" type="Panel" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=1181500123]
 custom_minimum_size = Vector2(160, 200)
 layout_mode = 1
 anchors_preset = 8
@@ -377,7 +377,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cooking_board")
 
-[node name="MoldVisual" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="MoldVisual" type="ColorRect" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=1403718864]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -392,11 +392,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.95, 0.85, 0.65, 0.2)
 
-[node name="ConeOutline" type="Line2D" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel/MoldVisual"]
+[node name="ConeOutline" type="Line2D" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel/MoldVisual" unique_id=1200565170]
 points = PackedVector2Array(0, 0, 60, 160, 120, 0, 0, 0)
 width = 3.0
 
-[node name="MoldBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="MoldBar" type="ProgressBar" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=1162486527]
 custom_minimum_size = Vector2(300, 24)
 layout_mode = 1
 anchors_preset = 8
@@ -411,7 +411,7 @@ offset_bottom = -109.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BtnMold" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="BtnMold" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=2048065678]
 custom_minimum_size = Vector2(260, 44)
 layout_mode = 1
 anchors_preset = 8
@@ -427,7 +427,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "TAHAN UNTUK MENGISI (MOLD)"
 
-[node name="BtnFinishMold" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel"]
+[node name="BtnFinishMold" type="Button" parent="MainContainer/PrepStation/KasuamiPrep/KaloliPanel" unique_id=1030980660]
 custom_minimum_size = Vector2(260, 44)
 layout_mode = 1
 anchors_preset = 8
@@ -444,7 +444,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_action")
 text = "SELESAI MENCETAK (FINISH)"
 
-[node name="ParendePrep" type="VBoxContainer" parent="MainContainer/PrepStation"]
+[node name="ParendePrep" type="VBoxContainer" parent="MainContainer/PrepStation" unique_id=856024511]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -454,11 +454,11 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="CuttingPanel" type="Control" parent="MainContainer/PrepStation/ParendePrep"]
+[node name="CuttingPanel" type="Control" parent="MainContainer/PrepStation/ParendePrep" unique_id=426920677]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Title" type="Label" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel"]
+[node name="Title" type="Label" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel" unique_id=1677452673]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -472,7 +472,7 @@ theme_override_font_sizes/font_size = 18
 text = "Potong Ikan Kakaktua di Jalur Putus-Putus (Seret Mouse Vertikal)"
 horizontal_alignment = 1
 
-[node name="CutArea" type="Panel" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel"]
+[node name="CutArea" type="Panel" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel" unique_id=1813911158]
 custom_minimum_size = Vector2(480, 240)
 layout_mode = 1
 anchors_preset = 8
@@ -488,24 +488,24 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cooking_board")
 
-[node name="VisualLines" type="Node2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea"]
+[node name="VisualLines" type="Node2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea" unique_id=118665641]
 
-[node name="Line1" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines"]
+[node name="Line1" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines" unique_id=1713578422]
 points = PackedVector2Array(120, 10, 120, 230)
 width = 2.0
 joint_mode = 2
 
-[node name="Line2" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines"]
+[node name="Line2" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines" unique_id=451291872]
 points = PackedVector2Array(240, 10, 240, 230)
 width = 2.0
 joint_mode = 2
 
-[node name="Line3" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines"]
+[node name="Line3" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/CutArea/VisualLines" unique_id=715484098]
 points = PackedVector2Array(360, 10, 360, 230)
 width = 2.0
 joint_mode = 2
 
-[node name="FishSlices" type="Control" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel"]
+[node name="FishSlices" type="Control" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel" unique_id=1212566248]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -519,7 +519,7 @@ offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Head" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices"]
+[node name="Head" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices" unique_id=1646262117]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 90.0
@@ -527,7 +527,7 @@ offset_right = 110.0
 offset_bottom = 150.0
 color = Color(0.12, 0.68, 0.85, 1)
 
-[node name="BodyL" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices"]
+[node name="BodyL" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices" unique_id=1839137696]
 layout_mode = 0
 offset_left = 130.0
 offset_top = 90.0
@@ -535,7 +535,7 @@ offset_right = 230.0
 offset_bottom = 150.0
 color = Color(0.12, 0.62, 0.78, 1)
 
-[node name="BodyR" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices"]
+[node name="BodyR" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices" unique_id=2097764427]
 layout_mode = 0
 offset_left = 250.0
 offset_top = 90.0
@@ -543,7 +543,7 @@ offset_right = 350.0
 offset_bottom = 150.0
 color = Color(0.1, 0.58, 0.72, 1)
 
-[node name="Tail" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices"]
+[node name="Tail" type="ColorRect" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel/FishSlices" unique_id=1368769700]
 layout_mode = 0
 offset_left = 370.0
 offset_top = 90.0
@@ -551,15 +551,15 @@ offset_right = 460.0
 offset_bottom = 150.0
 color = Color(0.08, 0.5, 0.65, 1)
 
-[node name="LineDraw" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel"]
+[node name="LineDraw" type="Line2D" parent="MainContainer/PrepStation/ParendePrep/CuttingPanel" unique_id=727419226]
 width = 4.0
 
-[node name="GatheringPanel" type="Control" parent="MainContainer/PrepStation/ParendePrep"]
+[node name="GatheringPanel" type="Control" parent="MainContainer/PrepStation/ParendePrep" unique_id=227031579]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Title" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel"]
+[node name="Title" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel" unique_id=1388113826]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -573,7 +573,7 @@ theme_override_font_sizes/font_size = 18
 text = "Kumpulkan Bahan: Masukkan ke Belanga Rebusan"
 horizontal_alignment = 1
 
-[node name="Recipe" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel"]
+[node name="Recipe" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel" unique_id=1538300074]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -592,7 +592,7 @@ text = "RESEP PARENDE ASLI:
 2x Serai | 3x Bawang Merah | 2x Cabai Wakatobi"
 horizontal_alignment = 1
 
-[node name="Grid" type="HBoxContainer" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel"]
+[node name="Grid" type="HBoxContainer" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel" unique_id=325166477]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -608,22 +608,22 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="AddLemongrass" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid"]
+[node name="AddLemongrass" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid" unique_id=1782580417]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "+ SERAI"
 
-[node name="AddShallot" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid"]
+[node name="AddShallot" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid" unique_id=1777193578]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "+ BAWANG"
 
-[node name="AddChili" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid"]
+[node name="AddChili" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel/Grid" unique_id=661284965]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "+ CABAI"
 
-[node name="GatheredList" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel"]
+[node name="GatheredList" type="Label" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel" unique_id=960432925]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -641,7 +641,7 @@ text = "Bahan dimasukkan:
 • 0 Bawang Merah
 • 0 Cabai"
 
-[node name="BtnFinishGather" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel"]
+[node name="BtnFinishGather" type="Button" parent="MainContainer/PrepStation/ParendePrep/GatheringPanel" unique_id=1764201195]
 custom_minimum_size = Vector2(200, 44)
 layout_mode = 1
 anchors_preset = 8
@@ -658,7 +658,7 @@ grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_action")
 text = "SELESAI PREP"
 
-[node name="CookingStation" type="Control" parent="MainContainer"]
+[node name="CookingStation" type="Control" parent="MainContainer" unique_id=1844128143]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -667,17 +667,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Mengukus" type="Sprite2D" parent="MainContainer/CookingStation"]
+[node name="Mengukus" type="Sprite2D" parent="MainContainer/CookingStation" unique_id=311667891]
 position = Vector2(545.6862, 244)
 scale = Vector2(0.68861985, 0.68862903)
 texture = ExtResource("6_bwu2c")
 
-[node name="CookingControls" type="Control" parent="MainContainer/CookingStation"]
+[node name="CookingControls" type="Control" parent="MainContainer/CookingStation" unique_id=1840251106]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="HeatBar" type="ProgressBar" parent="MainContainer/CookingStation/CookingControls"]
+[node name="HeatBar" type="ProgressBar" parent="MainContainer/CookingStation/CookingControls" unique_id=1844982681]
 custom_minimum_size = Vector2(400, 24)
 layout_mode = 0
 offset_left = 573.0
@@ -689,7 +689,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_cook_progress")
 show_percentage = false
 
-[node name="GreenZoneVisual" type="ColorRect" parent="MainContainer/CookingStation/CookingControls/HeatBar"]
+[node name="GreenZoneVisual" type="ColorRect" parent="MainContainer/CookingStation/CookingControls/HeatBar" unique_id=219258627]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.6
@@ -699,7 +699,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.2, 0.8, 0.4, 0.45)
 
-[node name="StatusLabel" type="Label" parent="MainContainer/CookingStation/CookingControls"]
+[node name="StatusLabel" type="Label" parent="MainContainer/CookingStation/CookingControls" unique_id=1602498946]
 layout_mode = 0
 offset_left = 568.0
 offset_top = 172.0
@@ -709,7 +709,7 @@ theme_override_colors/font_color = Color(0.2, 0.9, 0.4, 1)
 text = "Suhu Optimal!"
 horizontal_alignment = 1
 
-[node name="ActionGrid" type="HBoxContainer" parent="MainContainer/CookingStation/CookingControls"]
+[node name="ActionGrid" type="HBoxContainer" parent="MainContainer/CookingStation/CookingControls" unique_id=238260440]
 layout_mode = 0
 offset_left = 912.655
 offset_top = 230.085
@@ -719,19 +719,19 @@ scale = Vector2(0.78, 0.78)
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="BtnBlow" type="Button" parent="MainContainer/CookingStation/CookingControls/ActionGrid"]
+[node name="BtnBlow" type="Button" parent="MainContainer/CookingStation/CookingControls/ActionGrid" unique_id=850498726]
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 text = "TIUP SEMPRONG (BLOW)"
 
-[node name="BtnDropFish" type="Button" parent="MainContainer/CookingStation/CookingControls/ActionGrid"]
+[node name="BtnDropFish" type="Button" parent="MainContainer/CookingStation/CookingControls/ActionGrid" unique_id=2142478809]
 visible = false
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_button_action")
 text = "MASUKKAN IKAN"
 
-[node name="CookProgressBar" type="ProgressBar" parent="MainContainer/CookingStation/CookingControls"]
+[node name="CookProgressBar" type="ProgressBar" parent="MainContainer/CookingStation/CookingControls" unique_id=625370695]
 custom_minimum_size = Vector2(400, 20)
 layout_mode = 0
 offset_left = 568.0
@@ -740,7 +740,7 @@ offset_right = 1065.0
 offset_bottom = 360.0
 size_flags_horizontal = 4
 
-[node name="ServingStation" type="Control" parent="MainContainer"]
+[node name="ServingStation" type="Control" parent="MainContainer" unique_id=1870630394]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -753,12 +753,12 @@ offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ServingKasuami" type="Sprite2D" parent="MainContainer/ServingStation"]
+[node name="ServingKasuami" type="Sprite2D" parent="MainContainer/ServingStation" unique_id=2037570571]
 position = Vector2(315.7769, 257)
 scale = Vector2(0.68862927, 0.68862915)
 texture = ExtResource("8_6m4fm")
 
-[node name="EvaluationPanel" type="PanelContainer" parent="MainContainer/ServingStation"]
+[node name="EvaluationPanel" type="PanelContainer" parent="MainContainer/ServingStation" unique_id=1951433225]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -773,38 +773,38 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gold_panel")
 
-[node name="VBox" type="VBoxContainer" parent="MainContainer/ServingStation/EvaluationPanel"]
+[node name="VBox" type="VBoxContainer" parent="MainContainer/ServingStation/EvaluationPanel" unique_id=950432358]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Header" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="Header" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=1475730606]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.7, 0.25, 1)
 theme_override_font_sizes/font_size = 22
 text = "HASIL EVALUASI MASAKAN"
 horizontal_alignment = 1
 
-[node name="DishTitle" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="DishTitle" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=1930925397]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Kasuami Tradisional"
 horizontal_alignment = 1
 
-[node name="StarsLabel" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="StarsLabel" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=1211351877]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.25, 1)
 theme_override_font_sizes/font_size = 32
 text = "★★★★★"
 horizontal_alignment = 1
 
-[node name="ScoreBreakdown" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="ScoreBreakdown" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=878264106]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Akurasi Prep: 100% | Akurasi Suhu: 100% | Total Rasa: 100%"
 horizontal_alignment = 1
 
-[node name="ReviewLabel" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="ReviewLabel" type="Label" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=1907830484]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.8, 0.85, 1)
@@ -813,18 +813,18 @@ text = "\"Kasuami lezat! Tekstur tepung gembur, kelembaban diperas pas, matang s
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Btns" type="HBoxContainer" parent="MainContainer/ServingStation/EvaluationPanel/VBox"]
+[node name="Btns" type="HBoxContainer" parent="MainContainer/ServingStation/EvaluationPanel/VBox" unique_id=197692676]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="BtnServe" type="Button" parent="MainContainer/ServingStation/EvaluationPanel/VBox/Btns"]
+[node name="BtnServe" type="Button" parent="MainContainer/ServingStation/EvaluationPanel/VBox/Btns" unique_id=811562134]
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tab_active")
 text = "SAJIKAN HIDANGAN"
 
-[node name="BtnRestart" type="Button" parent="MainContainer/ServingStation/EvaluationPanel/VBox/Btns"]
+[node name="BtnRestart" type="Button" parent="MainContainer/ServingStation/EvaluationPanel/VBox/Btns" unique_id=652292740]
 custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
 text = "MASAK LAGI (RETRY)"

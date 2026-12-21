@@ -12,14 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="7_r1shd"]
 [ext_resource type="Script" uid="uid://bhoxnssmr62q7" path="res://src/entities/npcs/base_npc/base_npc.gd" id="8_3da6l"]
 [ext_resource type="Resource" uid="uid://d1mjmt47gtujk" path="res://src/resources/quest/interaksi_papan.tres" id="9_aua5v"]
-[ext_resource type="Texture2D" uid="uid://phg4g51unyg2" path="res://assets/Sample Project/Graphics/Characters/Special_Cast.png" id="10_2x6rv"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_wa_ode.png" id="10_2x6rv"]
 [ext_resource type="SpriteFrames" uid="uid://b5tstmwg4jmwq" path="res://src/entities/npcs/base_npc/base_anim.tres" id="10_altvb"]
 [ext_resource type="Script" uid="uid://dxka5o8i5shwx" path="res://src/modular_component/events/event_interactable.gd" id="11_4ko02"]
 [ext_resource type="Script" uid="uid://i6aqbfqieekr" path="res://src/modular_component/events/commands/event_command.gd" id="13_2deab"]
 [ext_resource type="Resource" uid="uid://dr10upe3vwbm6" path="res://src/systems/dialogue/dialogue_files/Karia.dialogue" id="14_bc8bx"]
 [ext_resource type="Script" uid="uid://b8di3278ww2f6" path="res://src/modular_component/events/commands/dialogue_command.gd" id="15_klcoe"]
-[ext_resource type="Texture2D" uid="uid://cyk1khn1te2go" path="res://assets/Sample Project/Graphics/Characters/FeudalJapan-1.png" id="16_2deab"]
-[ext_resource type="Texture2D" uid="uid://b62277g4xdxre" path="res://assets/Sample Project/Graphics/Characters/NPC-1.png" id="16_rc4do"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_anak_karia.png" id="16_2deab"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_ibu_wa_ode.png" id="16_rc4do"]
 [ext_resource type="Script" uid="uid://mci63wejq2xp" path="res://src/modular_component/events/commands/show_text_command.gd" id="18_bc8bx"]
 [ext_resource type="Script" uid="uid://u6q6s2hv3fr5" path="res://src/modular_component/events/commands/fade_command.gd" id="18_o4bvh"]
 [ext_resource type="Script" uid="uid://cg3lffuxxejqs" path="res://src/modular_component/events/commands/transfer_command.gd" id="19_ilhra"]
@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://67hduw7cotxy" path="res://src/modular_component/events/commands/end_command.gd" id="30_n1ofs"]
 [ext_resource type="Script" uid="uid://db067uqto5eoy" path="res://src/modular_component/events/commands/wait_command.gd" id="31_n1ofs"]
 [ext_resource type="Script" uid="uid://bbr0iujth0xe4" path="res://src/modular_component/events/commands/set_npc_location_command.gd" id="33_565pm"]
+[ext_resource type="Script" path="res://src/world/town/rumah waode/waodehouse_quest1_controller.gd" id="34_q1ctrl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xwcwr"]
 texture = ExtResource("2_8l546")
@@ -1701,6 +1702,7 @@ script = ExtResource("18_o4bvh")
 fade_type = 0
 
 [node name="SchoolMap" type="Node2D"]
+script = ExtResource("34_q1ctrl")
 
 [node name="WakatobiSchoolArea" type="Sprite2D" parent="."]
 position = Vector2(560, 416)
@@ -1757,7 +1759,7 @@ metadata/_edit_group_ = true
 shape = SubResource("CircleShape2D_sjex5")
 
 [node name="animation" type="AnimatedSprite2D" parent="NPC_Objects/Wa Ode"]
-scale = Vector2(0.1, 0.118)
+scale = Vector2(1, 1)
 sprite_frames = ExtResource("10_altvb")
 animation = &"jalan_kanan"
 
@@ -1804,14 +1806,13 @@ quest_data = ExtResource("9_aua5v")
 is_static = true
 default_direction = "kanan"
 spritesheet = ExtResource("16_2deab")
-character_index = 5
 metadata/_edit_group_ = true
 
 [node name="collision" type="CollisionShape2D" parent="NPC_Objects/Adik Wa Ode"]
 shape = SubResource("CircleShape2D_sjex5")
 
 [node name="animation" type="AnimatedSprite2D" parent="NPC_Objects/Adik Wa Ode"]
-scale = Vector2(0.1, 0.118)
+scale = Vector2(1, 1)
 sprite_frames = ExtResource("10_altvb")
 animation = &"idle_atas"
 
@@ -1846,14 +1847,13 @@ quest_data = ExtResource("9_aua5v")
 is_static = true
 default_direction = "kiri"
 spritesheet = ExtResource("16_rc4do")
-character_index = 2
 metadata/_edit_group_ = true
 
 [node name="collision" type="CollisionShape2D" parent="NPC_Objects/Ibu Wa Ode"]
 shape = SubResource("CircleShape2D_sjex5")
 
 [node name="animation" type="AnimatedSprite2D" parent="NPC_Objects/Ibu Wa Ode"]
-scale = Vector2(0.1, 0.118)
+scale = Vector2(1, 1)
 sprite_frames = ExtResource("10_altvb")
 animation = &"jalan_kanan"
 
@@ -1913,7 +1913,7 @@ shape = SubResource("RectangleShape2D_2deab")
 
 [node name="animation" type="AnimatedSprite2D" parent="NPC_Objects/Karia_Quest_Trigger"]
 visible = false
-scale = Vector2(0.1, 0.118)
+scale = Vector2(1, 1)
 sprite_frames = ExtResource("10_altvb")
 animation = &"jalan_kanan"
 

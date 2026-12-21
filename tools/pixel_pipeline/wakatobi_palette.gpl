@@ -1,0 +1,83 @@
+GIMP Palette
+Name: Wakatobi Master Palette
+Columns: 4
+#
+ 24  24  24	ink_0
+ 45  42  50	ink_1
+ 74  70  80	ink_2
+201 119  72	skin_fair_0
+231 148  82	skin_fair_1
+255 214 173	skin_fair_2
+255 233 207	skin_fair_3
+158  87  53	skin_tan_0
+204 122  75	skin_tan_1
+235 176 125	skin_tan_2
+250 212 171	skin_tan_3
+107  57  34	skin_deep_0
+143  82  51	skin_deep_1
+184 116  76	skin_deep_2
+214 148 105	skin_deep_3
+ 24  24  24	hair_dark_0
+ 40  34  42	hair_dark_1
+ 68  58  72	hair_dark_2
+ 97  84 102	hair_dark_3
+ 58  35  63	hair_mc_0
+ 82  49  90	hair_mc_1
+ 90  99  74	hair_mc_2
+131 140 112	hair_mc_3
+ 91  99 107	hair_silver_0
+138 148 158	hair_silver_1
+188 201 211	hair_silver_2
+228 242 245	hair_silver_3
+ 59  32  22	hair_chestnut_0
+ 96  53  36	hair_chestnut_1
+143  86  59	hair_chestnut_2
+184 118  82	hair_chestnut_3
+ 13  90 115	ocean_shallow_0
+ 29 122 150	ocean_shallow_1
+ 61 163 189	ocean_shallow_2
+126 214 230	ocean_shallow_3
+ 15  36  56	ocean_deep_0
+ 26  60  89	ocean_deep_1
+ 42  93 130	ocean_deep_2
+ 81 139 179	ocean_deep_3
+ 18  30 103	coastal_blue_0
+ 54  69 168	coastal_blue_1
+ 91 110 225	coastal_blue_2
+139 160 255	coastal_blue_3
+ 30  82  45	flora_green_0
+ 55 125  63	flora_green_1
+109 161  70	flora_green_2
+180 217  72	flora_green_3
+156 118  72	sand_earth_0
+198 158 100	sand_earth_1
+212 169 108	sand_earth_2
+232 200 140	sand_earth_3
+ 71  38  28	wood_warm_0
+102  57  49	wood_warm_1
+143  86  59	wood_warm_2
+184 122  82	wood_warm_3
+134 124 102	ivory_wall_0
+191 173 141	ivory_wall_1
+242 235 220	ivory_wall_2
+252 250 233	ivory_wall_3
+102 100  61	concrete_stone_0
+140 137 102	concrete_stone_1
+169 167 142	concrete_stone_2
+184 185 171	concrete_stone_3
+156  94   8	turmeric_gold_0
+212 136  20	turmeric_gold_1
+252 175   3	turmeric_gold_2
+255 224 102	turmeric_gold_3
+112  41  17	terracotta_0
+150  61  30	terracotta_1
+208  96  55	terracotta_2
+235 137  94	terracotta_3
+ 82   4   4	crimson_karia_0
+146  15  15	crimson_karia_1
+201  42  42	crimson_karia_2
+235  92  82	crimson_karia_3
+ 51  20  36	tenun_maroon_0
+ 92  34  60	tenun_maroon_1
+140  53  86	tenun_maroon_2
+186  89 124	tenun_maroon_3

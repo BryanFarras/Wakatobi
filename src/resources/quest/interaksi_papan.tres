@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BaseQuest" load_steps=6 format=3 uid="uid://d1mjmt47gtujk"]
+[gd_resource type="Resource" script_class="BaseQuest" format=3 uid="uid://d1mjmt47gtujk"]
 
 [ext_resource type="Resource" uid="uid://d84plxjsjf6l" path="res://src/systems/dialogue/dialogue_files/papan_disentuh.dialogue" id="1_pstmy"]
 [ext_resource type="Script" uid="uid://btw4jkooueh6l" path="res://src/systems/quests/quest_requirements.gd" id="2_rts4r"]

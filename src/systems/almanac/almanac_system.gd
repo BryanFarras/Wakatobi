@@ -1,5 +1,7 @@
 extends Control
 
+signal almanac_closed
+
 # Almanac Entry Data Structure
 var data_fauna: Array[Dictionary] = [
 	{
@@ -41,6 +43,26 @@ var data_fauna: Array[Dictionary] = [
 		"description_short": "Predator puncak perairan dalam.",
 		"description_long": "Hiu Martil (Sphyrna lewini) kadangkala melintas di sepanjang 'Drop-off Wall' perairan dalam Wakatobi. Struktur kepalanya yang unik memberikan pandangan 360 derajat yang sangat membantunya dalam berburu ikan pelagis. Kehadirannya menunjukkan rantai makanan laut yang seimbang dan sehat.",
 		"color": Color(0.18, 0.28, 0.44) # Deep Ocean Blue
+	},
+	{
+		"id": &"padang_lamun",
+		"name": "Padang Lamun Wakatobi",
+		"flag": "almanac_padang_lamun_unlocked",
+		"default_unlocked": false,
+		"category": "Ekosistem - Laut Dangkal",
+		"description_short": "Habitat utama dugong dan penjaga pesisir.",
+		"description_long": "Padang lamun di Teluk Sombu merupakan padang rumput laut berbunga yang menjadi sumber makanan utama dugong dan tempat berlindung penyu serta ikan karang muda. Akarnya menstabilkan sedimen pantai sekaligus menyerap karbon biru demi keseimbangan laut Wakatobi.",
+		"color": Color(0.18, 0.66, 0.48) # Seagrass Emerald
+	},
+	{
+		"id": &"hiu_kuning",
+		"name": "Hiu Kuning Penjaga",
+		"flag": "almanac_hiu_kuning_unlocked",
+		"default_unlocked": false,
+		"category": "Fauna - Penjaga Laut",
+		"description_short": "Pemandu perairan mistis Gerbang Walillah.",
+		"description_long": "Dalam kisah Wambuliga dan Hikayat Bungi, Hiu Kuning muncul bersama Imbu saat batas antara dunia manusia dan negeri gaib Walillah terbuka. Ia memandu jiwa yang tulus melintasi palung gelap menuju kebenaran yang terlupakan.",
+		"color": Color(0.88, 0.72, 0.18) # Golden Shark
 	}
 ]
 
@@ -74,6 +96,47 @@ var data_culture: Array[Dictionary] = [
 		"description_short": "Tarian istana warisan Kaledupa.",
 		"description_long": "Tari Lariangi adalah tarian tradisional asal Pulau Kaledupa yang telah ada sejak abad ke-14 pada masa Kesultanan Buton. Ditarikan secara anggun oleh para gadis remaja mengenakan kostum megah berlapis emas dan hiasan kepala tinggi yang disebut 'Panto'. Gerakannya menyampaikan petuah moral dan sejarah leluhur.",
 		"color": Color(0.72, 0.18, 0.58) # Magenta/Royal
+	},
+	{
+		"id": &"empat_sara",
+		"name": "Empat Sara Wakatobi",
+		"flag": "almanac_empat_sara_unlocked",
+		"default_unlocked": false,
+		"category": "Budaya - Struktur Adat",
+		"description_short": "Empat pilar adat penjaga keseimbangan pulau.",
+		"description_long": "Struktur adat Wakatobi berpijak pada Empat Sara: La Ode Bagea (Sara Wanse, tuan wilayah Pantai Wambuliga), La Ode Mone (Sara Mandati, penjaga hukum adat), La Ode Jasi (Sara Liya, penjaga keseimbangan masyarakat), dan La Ode Parinda (Sara Kapota, saksi dari laut seberang).",
+		"color": Color(0.24, 0.52, 0.68) # Ceremonial Teal
+	},
+	{
+		"id": &"legenda_wambuliga",
+		"name": "Legenda Wambuliga",
+		"flag": "almanac_legenda_wambuliga_unlocked",
+		"default_unlocked": false,
+		"category": "Budaya - Mitos & Legenda",
+		"description_short": "Perempuan yang dilindungi oleh lautan.",
+		"description_long": "Difitnah di mata air Moli'i Pu'u-Pu'u dan disidang oleh Empat Sara, Wambuliga mengucapkan sumpah di Pantai Wambuliga: 'Jika aku bersalah, biarlah laut mengambilku. Jika aku tidak bersalah, biarlah laut mengembalikanku.' Laut tidak menghukumnya—Imbu dan Hiu Kuning memandunya ke Walillah sebagai penjaga laut.",
+		"color": Color(0.18, 0.68, 0.78) # Sacred Sea Cyan
+	},
+	{
+		"id": &"walillah_rindi",
+		"name": "Walillah & Rindi Walillah",
+		"flag": "almanac_walillah_rindi_unlocked",
+		"default_unlocked": false,
+		"category": "Budaya - Hikayat Bungi",
+		"description_short": "Negeri gaib di balik Hutan Bungi dan kain tiga batas.",
+		"description_long": "Dalam Hikayat Bungi, Walillah adalah negeri gaib yang hidup berdampingan dengan manusia selama batas sopan santun dijaga. Kain suci Rindi Walillah melambangkan tiga warna keseimbangan: Merah (manusia), Hitam (Walillah), dan Putih (batas di antara keduanya).",
+		"color": Color(0.45, 0.22, 0.56) # Mystical Violet
+	},
+	{
+		"id": &"warisan_wakatobi",
+		"name": "Warisan Wakatobi",
+		"flag": "almanac_warisan_wakatobi_unlocked",
+		"default_unlocked": false,
+		"mystery_slot": true,
+		"category": "Ensiklopedia Terakhir",
+		"description_short": "Kisah sejati yang hidup dalam ingatan.",
+		"description_long": "Warisan tidak hanya berupa tempat, benda, atau bangunan. Warisan juga berupa cerita yang terus diingat dan diwariskan. Selama cerita itu hidup, Wakatobi akan selalu hidup.",
+		"color": Color(0.85, 0.65, 0.28) # Legacy Gold
 	}
 ]
 
@@ -107,6 +170,16 @@ var data_diary: Array[Dictionary] = [
 		"description_short": "Menghadiri festival adat Wangi-Wangi.",
 		"description_long": "Seluruh desa tumpah ruah ke jalanan hari ini! Musik tabuhan gendang menghentak serempak menyambut barisan pawai anak-anak yang diarak di atas tandu kayu berhias. Wajah mereka dirias dengan sangat cantik, mengenakan mahkota bunga perak berkilau yang memantulkan sinar matahari khatulistiwa. Sebuah tradisi penghormatan kedewasaan yang sangat sakral sekaligus meriah.",
 		"color": Color(0.85, 0.45, 0.1) # Ochre Gold
+	},
+	{
+		"id": &"diary_day4",
+		"name": "Hari 4: Gerbang Walillah",
+		"flag": "diary_day4_unlocked",
+		"default_unlocked": false,
+		"category": "Catatan - Penjaga Wakatobi",
+		"description_short": "Menyatukan kesaksian Empat Sara dan memulihkan Walillah.",
+		"description_long": "Mengikuti jejak cahaya Imbu dari Pantai Wambuliga hingga Mata Air Moli'i Pu'u-Pu'u dan Balai Sara, aku menemukan kesaksian Empat Sara tentang Wambuliga. Di negeri gelap Walillah, Peti Kebenaran menyimpan halaman terakhir kisah ini. Selama cerita terus diingat dan batas antara manusia serta alam dihormati, Wakatobi akan selalu hidup.",
+		"color": Color(0.82, 0.62, 0.24) # Royal Gold
 	}
 ]
 
@@ -158,6 +231,25 @@ func _ready() -> void:
 	_update_stats()
 	_update_reputation()
 	_show_view("index")
+
+func refresh_ui() -> void:
+	_update_stats()
+	_update_reputation()
+	if book_sub_view.visible:
+		match current_category:
+			"fauna": _populate_grid(data_fauna)
+			"culture": _populate_grid(data_culture)
+			"diary": _populate_grid(data_diary)
+			_: _show_view("index")
+	else:
+		_show_view("index")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("almanac"):
+		_on_close_book_pressed()
+		get_viewport().set_input_as_handled()
 
 # Initialize default states in StoryState autoload if available
 func _init_story_state_defaults() -> void:
@@ -283,15 +375,18 @@ func _on_back_pressed() -> void:
 	_show_view("index")
 
 func _on_close_book_pressed() -> void:
-	# Hide or quit the almanac
-	# In actual game, we might emit a signal or close the screen
 	print("Almanac Book UI Closed.")
-	# Smooth fade out and hide
+	if DisplayServer.get_name() == "headless":
+		hide()
+		modulate.a = 1.0
+		almanac_closed.emit()
+		return
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.2)
 	tween.tween_callback(func():
 		hide()
 		modulate.a = 1.0 # Reset for next opening
+		almanac_closed.emit()
 	)
 
 # Dynamically populate the grid elements
@@ -330,8 +425,17 @@ func _populate_grid(entries: Array[Dictionary]) -> void:
 			btn.pivot_offset = btn.custom_minimum_size / 2
 		else:
 			btn.text = "???"
-			btn.disabled = true
-			btn.tooltip_text = "Terkunci: Selesaikan quest untuk membuka entri ini."
+			var is_mystery_slot: bool = bool(entry.get("mystery_slot", false))
+			var q2_done: bool = story_state != null and bool(story_state.get_flag("QUEST_2_COMPLETED", false))
+			if is_mystery_slot and q2_done:
+				btn.name = "MysteryPrologueSlot"
+				btn.disabled = false
+				btn.modulate = Color(1.0, 0.92, 0.68, 1.0)
+				btn.tooltip_text = "Kisah yang Hilang — Sentuh untuk membaca petunjuk Tetua Adat."
+				btn.pressed.connect(_show_mystery_slot_prologue)
+			else:
+				btn.disabled = true
+				btn.tooltip_text = "Terkunci: Selesaikan quest untuk membuka entri ini."
 			
 		grid_container.add_child(btn)
 		
@@ -340,6 +444,21 @@ func _populate_grid(entries: Array[Dictionary]) -> void:
 		_show_details(first_unlocked_entry)
 	else:
 		_show_empty_details()
+
+func _show_mystery_slot_prologue() -> void:
+	var story_state = get_node_or_null("/root/StoryState")
+	if story_state:
+		story_state.set_flag("QUEST_3_PROLOGUE_SEEN", true)
+	var gm = get_node_or_null("/root/GameplayManager")
+	if gm and gm.has_method("show_notification"):
+		gm.show_notification("Prolog Quest 3 terbuka! Temui Tetua Adat di Pantai Wambuliga.", 3.5)
+	_show_details({
+		"id": &"warisan_wakatobi_mystery",
+		"name": "???",
+		"category": "Kisah yang Hilang — Prolog Quest 3",
+		"color": Color(0.24, 0.22, 0.36),
+		"description_long": "Kisah ini telah hilang dari ingatan manusia.\n\nTetua Adat memintamu datang ke Pantai Wambuliga saat senja (melalui gerbang selatan Kota Wangi-Wangi) untuk menelusuri jejak Empat Sara dan Gerbang Walillah.",
+	})
 
 func _show_empty_details() -> void:
 	detail_content.hide()

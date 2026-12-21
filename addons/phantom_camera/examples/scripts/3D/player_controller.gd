@@ -56,6 +56,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if enable_gravity and not is_on_floor():
 		velocity.y -= gravity * delta
+		
 
 	if not movement_enabled: return
 

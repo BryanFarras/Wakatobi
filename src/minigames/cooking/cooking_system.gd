@@ -2,6 +2,10 @@ extends Control
 
 # Signals
 signal dish_cooked(dish_name: String, score: float)
+signal cooking_cancelled
+
+## If false, GameplayManager handles reputation & diary rewards cleanly without double-awarding
+@export var award_reputation_directly: bool = true
 
 # Cooking Station Physics Parameters
 @export_group("Cooking Station Physics")
@@ -60,6 +64,8 @@ var fish_drop_perfect: bool = true # Check if dropped in green zone
 var prep_accuracy: float = 0.0
 var cook_accuracy: float = 0.0
 var final_accuracy: float = 0.0
+var _last_touch_hanga_ms: int = -1000
+var _touch_cut_index: int = -1
 
 # UI Node References
 @onready var prep_station: Control = $MainContainer/PrepStation
@@ -144,11 +150,33 @@ func _ready() -> void:
 	$MainContainer/ServingStation/EvaluationPanel/VBox/Btns/BtnServe.pressed.connect(_on_serve_dish)
 	$MainContainer/ServingStation/EvaluationPanel/VBox/Btns/BtnRestart.pressed.connect(_reset_minigame)
 	
+	# Add close/cancel button to TitleBar if not already present
+	var title_bar = get_node_or_null("TitleBar")
+	if title_bar and not title_bar.has_node("BtnCancelCooking"):
+		var btn_cancel = Button.new()
+		btn_cancel.name = "BtnCancelCooking"
+		btn_cancel.text = "Tutup"
+		btn_cancel.custom_minimum_size = Vector2(104, 44)
+		btn_cancel.pressed.connect(func(): cooking_cancelled.emit())
+		title_bar.add_child(btn_cancel)
+	
 	# Set up green zone indicators visually on the progress bar
 	_setup_heat_bar_visuals()
 	
 	# Start minigame state
 	_reset_minigame()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		cooking_cancelled.emit()
+		get_viewport().set_input_as_handled()
+
+func start_dish(dish_name: String) -> void:
+	var lower = dish_name.to_lower()
+	if lower.contains("kasuami"):
+		_start_dish("kasuami")
+	elif lower.contains("parende"):
+		_start_dish("parende")
 
 func _setup_heat_bar_visuals() -> void:
 	# Place the green zone ColorRect relative to optimal temperature limits
@@ -344,10 +372,18 @@ func _on_kapeo_squeeze() -> void:
 	if kapeo_moisture <= 0.0:
 		_advance_prep_step()
 
-# B. Hanga-Hanga (Crumbing)
+# B. Hanga-Hanga (Crumbing) — Supports both Mouse Drag & Android ScreenDrag without double counting
 func _on_hanga_hanga_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		var movement = event.relative.length()
+	var now_ms := Time.get_ticks_msec()
+	var movement := 0.0
+	if event is InputEventScreenDrag:
+		_last_touch_hanga_ms = now_ms
+		movement = (event as InputEventScreenDrag).relative.length() * 1.35
+	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if (now_ms - _last_touch_hanga_ms) >= 80:
+			movement = event.relative.length()
+
+	if movement > 0.0:
 		hanga_hanga_distance += movement
 		var fineness = min(100.0, (hanga_hanga_distance / hanga_hanga_target_distance) * 100.0)
 		hanga_progress_bar.value = fineness
@@ -367,9 +403,25 @@ func _on_kaloli_finished() -> void:
 	
 	_advance_prep_step()
 
-# D. Sup Parende Fish Cutting (Line Drag check)
+# D. Sup Parende Fish Cutting (Line Drag check — supports Touch ScreenDrag & Mouse)
 func _on_cutting_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventScreenTouch:
+		var tev := event as InputEventScreenTouch
+		if tev.pressed:
+			if _touch_cut_index == -1:
+				_touch_cut_index = tev.index
+				drag_active = true
+				cutting_line_draw.clear_points()
+				cutting_line_draw.add_point(tev.position)
+		elif tev.index == _touch_cut_index:
+			_touch_cut_index = -1
+			drag_active = false
+			_check_cut_lines()
+	elif event is InputEventScreenDrag:
+		var dev := event as InputEventScreenDrag
+		if dev.index == _touch_cut_index and drag_active:
+			cutting_line_draw.add_point(dev.position)
+	elif event is InputEventMouseButton and _touch_cut_index == -1:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				drag_active = true
@@ -379,7 +431,7 @@ func _on_cutting_input(event: InputEvent) -> void:
 				drag_active = false
 				_check_cut_lines()
 				
-	elif event is InputEventMouseMotion and drag_active:
+	elif event is InputEventMouseMotion and drag_active and _touch_cut_index == -1:
 		cutting_line_draw.add_point(event.position)
 
 func _check_cut_lines() -> void:
@@ -605,13 +657,14 @@ func _on_serve_dish() -> void:
 	var dish_name = "Kasuami Tradisional" if selected_dish == "kasuami" else "Sup Parende Kakaktua"
 	dish_cooked.emit(dish_name, final_accuracy)
 	
-	# Try updating global story stats if it exists
-	var story_state = get_node_or_null("/root/StoryState")
-	if story_state:
-		# Award reputation points based on cooking score
-		var current_rep = story_state.get_variable("reputation_points", 0.0)
-		var added_rep = final_accuracy * 0.15
-		story_state.set_variable("reputation_points", min(100.0, current_rep + added_rep))
+	# Try updating global story stats if it exists (only when standalone)
+	if award_reputation_directly:
+		var story_state = get_node_or_null("/root/StoryState")
+		if story_state:
+			# Award reputation points based on cooking score
+			var current_rep = story_state.get_variable("reputation_points", 0.0)
+			var added_rep = final_accuracy * 0.15
+			story_state.set_variable("reputation_points", min(100.0, current_rep + added_rep))
 		
 	print("Dish served: %s | Score: %d%%" % [dish_name, int(final_accuracy)])
 	
@@ -635,6 +688,7 @@ func _flash_pot(color: Color) -> void:
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.color = color
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cooking_station.add_child(overlay)
 	
 	var tween = create_tween()
 	tween.tween_property(overlay, "modulate:a", 0.0, 0.3)

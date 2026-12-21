@@ -1,0 +1,221 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://src/world/balai_sara/balai_sara_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="2_door"]
+[ext_resource type="Script" path="res://src/modular_component/interactions/interactable.gd" id="3_interact"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/kain_rindi_walillah.png" id="4_rindi"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/cap_musyawarah.png" id="5_cap"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/cahaya_petunjuk.png" id="6_wisp"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/signpost_wakatobi.png" id="7_sign"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_tetua_adat.png" id="8_tetua"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_ketua_lingkungan.png" id="9_ketua"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_warga_bapak.png" id="10_bapak"]
+
+[sub_resource type="AtlasTexture" id="Atlas_tetua"]
+atlas = ExtResource("8_tetua")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_ketua"]
+atlas = ExtResource("9_ketua")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_bapak"]
+atlas = ExtResource("10_bapak")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_h_bound"]
+size = Vector2(960, 48)
+
+[sub_resource type="RectangleShape2D" id="Shape_v_bound"]
+size = Vector2(48, 640)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(180, 68)
+
+[sub_resource type="CircleShape2D" id="Shape_interact_md"]
+radius = 56.0
+
+[node name="BalaiSara" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="HallTint" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(0.96, 0.94, 0.90, 1)
+
+[node name="OuterVoid" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 640.0
+color = Color(0.11, 0.08, 0.07, 1)
+
+[node name="WoodFloor" type="ColorRect" parent="."]
+offset_left = 72.0
+offset_top = 84.0
+offset_right = 888.0
+offset_bottom = 588.0
+color = Color(0.541176, 0.376471, 0.227451, 1)
+
+[node name="WovenMat" type="ColorRect" parent="."]
+offset_left = 220.0
+offset_top = 175.0
+offset_right = 740.0
+offset_bottom = 440.0
+color = Color(0.678431, 0.560784, 0.360784, 1)
+
+[node name="NorthWall" type="ColorRect" parent="."]
+offset_left = 72.0
+offset_top = 44.0
+offset_right = 888.0
+offset_bottom = 112.0
+color = Color(0.329412, 0.219608, 0.141176, 1)
+
+[node name="KainRindiLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(210, 96)
+texture = ExtResource("4_rindi")
+
+[node name="KainRindiRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(750, 96)
+texture = ExtResource("4_rindi")
+
+[node name="TitleSign" type="Label" parent="."]
+offset_left = 330.0
+offset_top = 60.0
+offset_right = 630.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "Balai Musyawarah Empat Sara"
+
+[node name="MejaMusyawarah" type="StaticBody2D" parent="."]
+position = Vector2(480, 260)
+
+[node name="TableBase" type="ColorRect" parent="MejaMusyawarah"]
+offset_left = -96.0
+offset_top = -36.0
+offset_right = 96.0
+offset_bottom = 36.0
+color = Color(0.376471, 0.231373, 0.137255, 1)
+
+[node name="TableCloth" type="ColorRect" parent="MejaMusyawarah"]
+offset_left = -84.0
+offset_top = -28.0
+offset_right = 84.0
+offset_bottom = 26.0
+color = Color(0.145098, 0.262745, 0.34902, 1)
+
+[node name="Col" type="CollisionShape2D" parent="MejaMusyawarah"]
+shape = SubResource("Shape_table")
+
+[node name="CahayaWisp" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(480, 224)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_wisp")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CapMusyawarahSpot" type="Node2D" parent="."]
+position = Vector2(480, 260)
+
+[node name="CapMusyawarahSprite" type="Sprite2D" parent="CapMusyawarahSpot"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("5_cap")
+
+[node name="Label" type="Label" parent="CapMusyawarahSpot"]
+offset_left = -76.0
+offset_top = -54.0
+offset_right = 76.0
+offset_bottom = -34.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Cap Musyawarah"
+
+[node name="CapInteractable" type="Area2D" parent="CapMusyawarahSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("3_interact")
+interactable_name = "Cap Musyawarah Empat Sara"
+
+[node name="Col" type="CollisionShape2D" parent="CapMusyawarahSpot/CapInteractable"]
+shape = SubResource("Shape_interact_md")
+
+[node name="CouncilMemoryGroup" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="MemorySaraWanse" type="Sprite2D" parent="CouncilMemoryGroup"]
+texture_filter = 1
+modulate = Color(0.85, 0.94, 1, 0.85)
+position = Vector2(360, 200)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_tetua")
+
+[node name="MemorySaraMandati" type="Sprite2D" parent="CouncilMemoryGroup"]
+texture_filter = 1
+modulate = Color(0.85, 0.94, 1, 0.85)
+position = Vector2(440, 195)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_ketua")
+
+[node name="MemorySaraLiya" type="Sprite2D" parent="CouncilMemoryGroup"]
+texture_filter = 1
+modulate = Color(0.85, 0.94, 1, 0.85)
+position = Vector2(520, 195)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_bapak")
+
+[node name="MemorySaraKapota" type="Sprite2D" parent="CouncilMemoryGroup"]
+texture_filter = 1
+modulate = Color(0.85, 0.94, 1, 0.85)
+position = Vector2(600, 200)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_tetua")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(480, 470)
+
+[node name="DoorToTown" parent="." instance=ExtResource("2_door")]
+position = Vector2(480, 560)
+scale = Vector2(2.4, 1.5)
+door_id = "from_town"
+target_scene_path = "res://src/world/town/wakatobi.tscn"
+target_door_id = "to_balai_sara"
+player_spawn_offset = Vector2(0, 48)
+
+[node name="SignToTown" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(548, 520)
+texture = ExtResource("7_sign")
+
+[node name="Label" type="Label" parent="SignToTown"]
+offset_left = -56.0
+offset_top = -32.0
+offset_right = 120.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "↓ Kota Wangi-Wangi"
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(480, 90)
+shape = SubResource("Shape_h_bound")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(480, 610)
+shape = SubResource("Shape_h_bound")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(48, 320)
+shape = SubResource("Shape_v_bound")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(912, 320)
+shape = SubResource("Shape_v_bound")

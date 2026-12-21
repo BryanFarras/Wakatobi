@@ -8,8 +8,23 @@ extends Node
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 var _scenes: Dictionary = {
-	"world":      "res://scenes/world.tscn",
-	"building_a": "res://scenes/interior.tscn",
+	"main_menu":  "res://src/ui/main_menu/main_menu.tscn",
+	"intro_cutscene": "res://src/world/intro/intro_cutscene.tscn",
+	"world":      "res://src/world/world.tscn",
+	"building_a": "res://src/world/interior.tscn",
+	"wakatobi":   "res://src/world/town/wakatobi.tscn",
+	"waodehouse": "res://src/world/town/rumah waode/waodehouse.tscn",
+	"school_map": "res://src/world/school/school_map.tscn",
+	"class_2A":   "res://src/world/school/class_2A.tscn",
+	"bay":        "res://src/world/Bay/Bay.tscn",
+	"teluk_sombu": "res://src/world/teluk_sombu/teluk_sombu.tscn",
+	"pantai_wambuliga": "res://src/world/pantai_wambuliga/pantai_wambuliga.tscn",
+	"hutan_molii": "res://src/world/hutan_molii/hutan_molii.tscn",
+	"balai_sara": "res://src/world/balai_sara/balai_sara.tscn",
+	"walillah_realm": "res://src/world/walillah_realm/walillah_realm.tscn",
+	"world_map":  "res://src/world/Bay/world_map.tscn",
+	"diving":     "res://src/minigames/diving/diving_game_level.tscn",
+	"showcase":   "res://src/testing_scene/unified_gameplay_showcase.tscn",
 }
 
 var _target_door_id: String = ""
@@ -67,6 +82,21 @@ func go_to_scene_position(scene_path: String, target_position: Vector2) -> void:
 	_door_registry.clear()
 
 	# call_deferred wajib: dipanggil dari physics callback
+	call_deferred("_transition_to_scene", scene_path)
+
+## Berpindah scene tanpa memanggil _spawn_player() (untuk level dengan controller khusus seperti Diving)
+func go_to_scene_raw(scene_path: String) -> void:
+	if is_transitioning:
+		return
+	if scene_path.is_empty():
+		push_error("SceneManager: target scene path kosong!")
+		return
+
+	is_transitioning = true
+	_target_door_id = ""
+	_player_spawn_position = Vector2.INF
+	_door_registry.clear()
+
 	call_deferred("_transition_to_scene", scene_path)
 
 ## Memainkan animasi fade dan mengembalikan sinyal untuk di-await oleh EventManager

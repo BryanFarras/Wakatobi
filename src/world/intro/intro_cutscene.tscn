@@ -1,0 +1,369 @@
+[gd_scene format=3 uid="uid://b1cyyjwjy2pwv"]
+
+[ext_resource type="Script" uid="uid://doe7k5heaoncl" path="res://src/world/intro/intro_cutscene.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://u5e05n5sj1pr" path="res://assets/textures/story/intro_jakarta_skyline.png" id="2_skyline"]
+[ext_resource type="Texture2D" uid="uid://bcs7ng5pwcjhp" path="res://assets/textures/story/intro_phone_ui.png" id="3_phone"]
+[ext_resource type="Texture2D" uid="uid://cgbm6xu0xthek" path="res://assets/textures/portraits/portrait_player.png" id="4_portrait"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(0.133333, 0.419608, 0.580392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847059, 0.65098, 0.282353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice_hover"]
+bg_color = Color(0.207843, 0.560784, 0.745098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.921569, 0.85098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.956863, 0.921569, 0.85098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.133333, 0.419608, 0.580392, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.0627451, 0.121569, 0.188235, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.847059, 0.65098, 0.282353, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="IntroCutscene" type="Control" unique_id=2002972989 groups=["no_player_spawn"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BlackBackdrop" type="ColorRect" parent="." unique_id=444915903]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0392157, 0.0627451, 0.0980392, 1)
+
+[node name="SkylineLayer" type="Control" parent="." unique_id=1898754189]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SkylineA" type="TextureRect" parent="SkylineLayer" unique_id=583194252]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_skyline")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SkylineB" type="TextureRect" parent="SkylineLayer" unique_id=752958154]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1280.0
+offset_right = 1280.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_skyline")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopLetterbox" type="ColorRect" parent="SkylineLayer" unique_id=2018624343]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.88)
+
+[node name="BottomLetterbox" type="ColorRect" parent="SkylineLayer" unique_id=1994772095]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 0.88)
+
+[node name="SfxCaption" type="Label" parent="." unique_id=1694292484]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -48.0
+offset_right = 380.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnSkip" type="Button" parent="." unique_id=205621858]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "Lewati >>"
+
+[node name="PhoneOverlay" type="Control" parent="." unique_id=159574719]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PhoneOverlay" unique_id=459545602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="PhoneFrame" type="Control" parent="PhoneOverlay" unique_id=503934543]
+custom_minimum_size = Vector2(280, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -230.0
+offset_right = 140.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhoneTexture" type="TextureRect" parent="PhoneOverlay/PhoneFrame" unique_id=969111862]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_right = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_phone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PhoneContents" type="VBoxContainer" parent="PhoneOverlay/PhoneFrame" unique_id=843571247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 55.0
+offset_top = 79.0
+offset_right = -53.0
+offset_bottom = -93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Header" type="Label" parent="PhoneOverlay/PhoneFrame/PhoneContents" unique_id=916031550]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.956863, 0.921569, 0.85098, 1)
+theme_override_font_sizes/font_size = 16
+text = "Registrasi Perangkat"
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="PhoneOverlay/PhoneFrame/PhoneContents" unique_id=154691200]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_colors/font_color = Color(0.08, 0.12, 0.18, 1)
+theme_override_colors/font_placeholder_color = Color(0.4, 0.45, 0.5, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+placeholder_text = "Nama kamu..."
+alignment = 1
+max_length = 18
+
+[node name="BtnLogin" type="Button" parent="PhoneOverlay/PhoneFrame/PhoneContents" unique_id=208507818]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "LOGIN USER"
+
+[node name="LoginStatus" type="Label" parent="PhoneOverlay/PhoneFrame/PhoneContents" unique_id=252348034]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DialoguePanel" type="PanelContainer" parent="." unique_id=1287521205]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -200.0
+offset_right = -48.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="Row" type="HBoxContainer" parent="DialoguePanel" unique_id=253332536]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PortraitRect" type="TextureRect" parent="DialoguePanel/Row" unique_id=794135844]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Col" type="VBoxContainer" parent="DialoguePanel/Row" unique_id=1891562806]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/Row/Col" unique_id=1770987384]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ayah"
+
+[node name="DialogueText" type="RichTextLabel" parent="DialoguePanel/Row/Col" unique_id=1947813147]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.956863, 0.921569, 0.85098, 1)
+text = "..."
+scroll_active = false
+
+[node name="ChoiceBox" type="HBoxContainer" parent="DialoguePanel/Row/Col" unique_id=1658524715]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnChoiceYes" type="Button" parent="DialoguePanel/Row/Col/ChoiceBox" unique_id=86341307]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "Iya, masih sedih..."
+
+[node name="BtnChoiceNo" type="Button" parent="DialoguePanel/Row/Col/ChoiceBox" unique_id=546142433]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "Tidak kok, Yah."
+
+[node name="ContinueHint" type="Label" parent="DialoguePanel/Row/Col" unique_id=1486381875]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "Ketuk layar / Tekan Spasi untuk lanjut ▼"
+horizontal_alignment = 2
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1181822101]
+unique_name_in_owner = true
+bus = &"Player"
+
+[node name="BgsPlayer" type="AudioStreamPlayer" parent="." unique_id=54464240]
+unique_name_in_owner = true
+volume_db = -10.0
+bus = &"Player"

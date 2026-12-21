@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BaseQuest" load_steps=6 format=3]
+
+[ext_resource type="Resource" path="res://src/systems/dialogue/dialogue_files/Karia.dialogue" id="1_karia_dlg"]
+[ext_resource type="Script" uid="uid://btw4jkooueh6l" path="res://src/systems/quests/quest_requirements.gd" id="2_req"]
+[ext_resource type="Script" uid="uid://dv6le8sqlym2g" path="res://src/systems/quests/base_quest.gd" id="3_base"]
+[ext_resource type="Resource" path="res://src/resources/items/kain_tenun_wakatobi.tres" id="4_tenun"]
+
+[sub_resource type="Resource" id="Resource_req_tenun"]
+script = ExtResource("2_req")
+item = ExtResource("4_tenun")
+quantity = 1
+metadata/_custom_type_script = "uid://btw4jkooueh6l"
+
+[resource]
+script = ExtResource("3_base")
+quest_id = "quest_1_kasuami_parende"
+quest_name = "Kasuami, Parende & Karia'a"
+dialogue = ExtResource("1_karia_dlg")
+items_needed = Array[ExtResource("2_req")]([SubResource("Resource_req_tenun")])
+metadata/_custom_type_script = "uid://dv6le8sqlym2g"

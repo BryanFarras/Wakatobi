@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=22 format=3 uid="uid://b5tstmwg4jmwq"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5tstmwg4jmwq"]
 
 [ext_resource type="Texture2D" uid="uid://kdckluxfrbi2" path="res://assets/placeholder/Sprout Lands - Sprites - Basic pack/Characters/Basic Charakter Spritesheet.png" id="1_tayan"]
 
@@ -88,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yijgl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_atas",
 "speed": 5.0
 }, {
@@ -96,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jnjqn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_bawah",
 "speed": 5.0
 }, {
@@ -104,7 +104,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jfuhu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_kanan",
 "speed": 5.0
 }, {
@@ -112,7 +112,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gin5g")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_kiri",
 "speed": 5.0
 }, {
@@ -129,7 +129,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tk7oe")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jalan_atas",
 "speed": 5.0
 }, {
@@ -146,7 +146,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f4l2c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jalan_bawah",
 "speed": 5.0
 }, {
@@ -163,7 +163,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fu1n3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jalan_kanan",
 "speed": 5.0
 }, {
@@ -180,7 +180,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_unbhs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jalan_kiri",
 "speed": 5.0
 }]

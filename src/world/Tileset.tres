@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://bxh1l35je411f"]
+[gd_resource type="TileSet" format=3 uid="uid://bxh1l35je411f"]
 
 [ext_resource type="Texture2D" uid="uid://4p37hw4cwqd7" path="res://assets/textures/environment/dirt.png" id="1_u8ejr"]
 [ext_resource type="Texture2D" uid="uid://devii3sr34nvn" path="res://assets/textures/environment/grass.png" id="2_i8kfc"]

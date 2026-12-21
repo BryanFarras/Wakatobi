@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/testing_scene/quest_flow_testing.gd" id="1_manager_script"]
-[ext_resource type="PackedScene" path="res://src/testing_scene/playertest.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" uid="uid://cud4yo55dpxbh" path="res://src/entities/player/player.tscn" id="2_player_scene"]
 [ext_resource type="Texture2D" path="res://icon.svg" id="3_icon"]
 [ext_resource type="Script" path="res://src/modular_component/interactions/interactable_component.gd" id="4_interactable_script"]
 [ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_pcam_script"]

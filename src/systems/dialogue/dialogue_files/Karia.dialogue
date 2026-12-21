@@ -1,59 +1,110 @@
 ~ KARIA_QUEST_1
-Wa Ode: Kamu kok datang ke sini?
+do kiri_potrait("player")
+do kanan_potrait("wa_ode")
+do kanan()
+Wa Ode: Kamu kok datang ke sini, {{StoryState.get_variable("player_name", "Player")}}?
 Wa Ode: Balikin pancingan?\nWah, iya. Aku kelupaan, makasih!
 - Kenapa rame banget di sini?
 - Kelihatannya keluargamu sedang sibuk sekali...
 Wa Ode: Soalnya bentar lagi ada acara besar! Kamu harus lihat pokoknya nanti!
-Ibu Wa Ode: Oh, jadi kamu anak pindahan yang disebut-sebut Wa Ode itu?
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Oh, jadi kamu teman baru yang kemarin menemani Wa Ode memancing ya? Masuk dulu.
 => END
+
 ~ KARIA_QUEST_2
-Ibu Wa Ode: Halo, Farras.\nJadi, gimana rasanya tinggal di Wangi-Wangi?
-Ibu Wa Ode: Maaf ya, kalau keliatannya agak berantakan. Ada acara besar mendekati soalnya.
+do kiri_potrait("player")
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Halo, {{StoryState.get_variable("player_name", "Player")}}.\nJadi, gimana rasanya tinggal di Wangi-Wangi?
+Ibu Nurhayati: Maaf ya, kalau ruangannya agak ramai. Sebentar lagi ada perayaan adat besar di keluarga kami.
 - Kalau boleh nanya, acara apa itu?
 => END
+
 ~ KARIA_QUEST_3
-Ibu Wa Ode: Adik Wa Ode sebentar lagi akan mengikuti Karia’a, jadi kami sedang menyiapkan semuanya.
+do kiri_potrait("player")
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Adik Wa Ode sebentar lagi akan mengikuti Karia'a, jadi kami sedang menyiapkan semuanya.
 - Karia'a? Festival seperti apa itu?
 => END
+
 ~ KARIA_QUEST_4
-Wa Ode: Karia'a itu, kayak, tradisi tahunan suci di sini.\nIni acara ritual untuk anak-anak yang beranjak dewasa.
+do kiri_potrait("player")
+do kanan_potrait("wa_ode")
+do kanan()
+Wa Ode: Karia'a itu tradisi tahunan suci di Wangi-Wangi.\nIni upacara syukur dan doa untuk anak-anak yang beranjak dewasa.
+do kiri()
+{{StoryState.get_variable("player_name", "Player")}}: Menarik sekali! Jamuan apa yang disiapkan untuk tamu?
 => END
+
 ~ KARIA_QUEST_5
-Ibu Wa Ode: Iya, makanya kita lagi siapin pakaiannya Heni.
+do kiri_potrait("player")
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Kami harus menyajikan Kasuami berbentuk kerucut dan Sup Parende segar. Dalam tradisi Karia'a, Parende terbaik harus memakai Ikan Kakaktua segar!
 => END
+
 ~ KARIA_QUEST_6
-Ibu Wa Ode: Oh iya, Nak, Ibu lupa, kita sebenarnya kekurangan bahan untuk buat Parende dan Kasuaminya.
+do kiri_potrait("player")
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Singkong untuk Kasuami masih cukup, tetapi stok Ikan Kakaktua segar hasil tangkapan nelayan hari ini sedang kosong karena pasang laut.
 => END
+
 ~ KARIA_QUEST_7
-Wa Ode: Serius, bu?\nBukannya udah bentar lagi ya, festivalnya?
-Ibu Wa Ode: Justru karena itu, Nak. Bisa kah kau bantu cari?\nStok ikan sama singkong di pasar udah abis soalnya.
-Wa Ode: Bisa sih, tapi kayaknya agak susah kalau aku cari sendiri...
-- (Bantu Wa Ode)
+do kiri_potrait("player")
+do kanan_potrait("wa_ode")
+do kanan()
+Wa Ode: Serius, Bu?\nBukannya sebentar lagi jamuannya dimulai?
+do kanan_potrait("ibu_wa_ode")
+do kanan()
+Ibu Nurhayati: Justru karena itu. Bisakah kalian membantu mencarinya di dermaga Pelabuhan?
+do kanan_potrait("wa_ode")
+do kanan()
+Wa Ode: Mungkin kita butuh bantuan {{StoryState.get_variable("player_name", "Player")}} buat memancing 3 Ikan Kakaktua!
+- (Bantu Wa Ode & Ibu Nurhayati)
 	set StoryState.QUEST_KARIA_ACCEPTED = true
-- (Aku ada kesibukan lain...)
-	Wa Ode: Ya udah lah ya...
+	do StoryState.set_flag("almanac_tradisi_karia_unlocked", true)
+	do QuestData.accept_quest_by_id("quest_1_kasuami_parende")
+	do GameplayManager.advance_quest1_stage(3)
+- (Aku belum siap sekarang...)
+	Wa Ode: Baiklah, temui aku lagi kalau kamu sudah siap membantu ya!
 => END
+
 ~ KARIA_QUEST_8
+do kiri_potrait("player")
+do kanan_potrait("wa_ode")
+do kanan()
 if StoryState.QUEST_KARIA_ACCEPTED:
-	Wa Ode: Serius, Farras? Kamu mau bantu?
-	Wa Ode: Eh, makasih banget!\nHehe!
-	Wa Ode: Temuin aku di deket pintu, biar kita buat plan.
+	Wa Ode: Serius kamu mau bantu, {{StoryState.get_variable("player_name", "Player")}}? Makasih banget!
+	Wa Ode: Kamu sudah bawa pancinganku, kan? Pergi ke Pelabuhan di barat daya kota, lalu pancing 3 ekor Ikan Kakaktua!
+	Wa Ode: Setelah 3 ekor terkumpul, kembali ke Dapur Tungku di atas ruang makan ini untuk membuat Kasuami dan Sup Parende!
 else:
-	Wa Ode: Maaf ya ras, aku lagi gabisa main.
-	Wa Ode: Lain kali mungkin.\nTapi jangan lupa liat Karia'a, ya, nanti!
+	Wa Ode: Aku masih sibuk bantu Ibu menyiapkan Karia'a. Bicara denganku lagi ya kalau sudah siap membantu!
 => END
+
 ~ KARIA_QUEST_9
+do kiri_potrait("player")
+do kanan_potrait("ibu_wa_ode")
+do kanan()
 if StoryState.QUEST_KARIA_ACCEPTED:
-	Ibu Wa Ode: Makasih, ya, kalian berdua.
+	Ibu Nurhayati: Hati-hati di perjalanan menuju Pelabuhan, ya!
 else:
-	Ibu Wa Ode: Makasih, ya, Nak.
+	Ibu Nurhayati: Terima kasih sudah mampir, Nak.
 => END
 
 ~ KARIA_QUEST_ASK
-Wa Ode: Maaf ya ras, aku lagi gabisa main.\nSiapin jamuan untuk Karia'a emang sepenting itu, soalnya.
+do kiri_potrait("player")
+do kanan_potrait("wa_ode")
+do kanan()
+Wa Ode: Maaf ya {{StoryState.get_variable("player_name", "Player")}}, aku lagi siapin jamuan Karia'a bersama Ibu. Mau ikut bantu tangkap 3 Ikan Kakaktua?
 - (Bantu Wa Ode)
 	set StoryState.QUEST_KARIA_ACCEPTED = true
-- (Aku ada kesibukan lain...)
-	Wa Ode: Jangan lupa liat adikku di Karia'a, ya, nanti!
+	do StoryState.set_flag("almanac_tradisi_karia_unlocked", true)
+	do QuestData.accept_quest_by_id("quest_1_kasuami_parende")
+	do GameplayManager.advance_quest1_stage(3)
+	Wa Ode: Asyik! Pergi ke Dermaga Pelabuhan lewat jalan barat daya kota untuk memancing 3 Ikan Kakaktua ya!
+- (Nanti saja...)
+	Wa Ode: Jangan lupa mampir lagi kalau berubah pikiran!
 => END
-

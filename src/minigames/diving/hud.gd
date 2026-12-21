@@ -16,11 +16,49 @@ func _ready() -> void:
 	fainted_screen.hide()
 	retry_button.pressed.connect(_on_retry_pressed)
 	
+	# Add Surface & Return buttons dynamically so scene remains compatible
+	var stats_container = get_node_or_null("Control/StatsPanel/StatsContainer")
+	if stats_container and not stats_container.has_node("SurfaceButton"):
+		var btn_surface = Button.new()
+		btn_surface.name = "SurfaceButton"
+		btn_surface.text = "Kembali ke Permukaan [ESC]"
+		btn_surface.pressed.connect(_on_surface_pressed)
+		stats_container.add_child(btn_surface)
+		
+	var fainted_vbox = get_node_or_null("Control/FaintedScreen/VBoxContainer")
+	if fainted_vbox and not fainted_vbox.has_node("ReturnLandButton"):
+		var btn_return = Button.new()
+		btn_return.name = "ReturnLandButton"
+		btn_return.text = "Kembali ke Darat"
+		btn_return.pressed.connect(_on_return_land_pressed)
+		fainted_vbox.add_child(btn_return)
+	
 	# Create a custom stylebox for the progress bar fill to change colors programmatically
 	_setup_oxygen_style()
 	
 	# Find and connect to diver signals
 	_find_diver()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and _diver and is_instance_valid(_diver) and not _diver.is_fainted:
+		_on_surface_pressed()
+		get_viewport().set_input_as_handled()
+
+func _on_surface_pressed() -> void:
+	var gm = get_node_or_null("/root/GameplayManager")
+	var score_val := 0
+	var items: Array = []
+	if _diver and is_instance_valid(_diver):
+		score_val = _diver.score
+		if "collected_items" in _diver:
+			items = _diver.collected_items.duplicate()
+	if gm and gm.has_method("finish_diving"):
+		gm.finish_diving(true, score_val, items)
+
+func _on_return_land_pressed() -> void:
+	var gm = get_node_or_null("/root/GameplayManager")
+	if gm and gm.has_method("finish_diving"):
+		gm.finish_diving(false, 0, [])
 
 func _setup_oxygen_style() -> void:
 	_fill_stylebox = StyleBoxFlat.new()

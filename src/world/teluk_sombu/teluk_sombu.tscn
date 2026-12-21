@@ -1,0 +1,329 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://src/world/teluk_sombu/teluk_sombu_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" uid="uid://dnluwiiah1wnt" path="res://shaders/water3.gdshader" id="2_water"]
+[ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="3_door"]
+[ext_resource type="Script" path="res://src/modular_component/interactions/interactable.gd" id="4_interact"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/signpost_wakatobi.png" id="5_sign"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/padang_lamun_props.png" id="6_lamun"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/dugong.png" id="7_dugong"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/penyu_hijau.png" id="8_penyu"]
+[ext_resource type="Texture2D" path="res://assets/textures/vehicles/kayak_sprite.png" id="9_kayak"]
+[ext_resource type="Texture2D" path="res://assets/textures/vehicles/perahu_pemburu.png" id="10_poacher_boat"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_pemburu.png" id="11_pemburu"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/imbu_emerge.png" id="12_imbu"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/bay_props.png" id="13_bayprops"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lagoon"]
+shader = ExtResource("2_water")
+shader_parameter/WATER_COL = Color(0.18, 0.52, 0.68, 1)
+shader_parameter/WATER2_COL = Color(0.12, 0.4, 0.58, 1)
+shader_parameter/FOAM_COL = Color(0.72, 0.92, 0.98, 1)
+shader_parameter/distortion_speed = 1.4
+shader_parameter/tile = Vector2(1.5, 1.5)
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_palm"]
+atlas = ExtResource("13_bayprops")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bush"]
+atlas = ExtResource("13_bayprops")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_pemburu"]
+atlas = ExtResource("11_pemburu")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_h_bound"]
+size = Vector2(1280, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_v_bound"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="Shape_water_line"]
+size = Vector2(1280, 360)
+
+[sub_resource type="CircleShape2D" id="Shape_interact_sm"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="Shape_interact_lg"]
+radius = 52.0
+
+[sub_resource type="RectangleShape2D" id="Shape_overlook_touch"]
+size = Vector2(160, 120)
+
+[sub_resource type="RectangleShape2D" id="Shape_tree"]
+size = Vector2(22, 16)
+
+[sub_resource type="CircleShape2D" id="Shape_kayak_col"]
+radius = 20.0
+
+[node name="TelukSombu" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="LagoonWater" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lagoon")
+offset_top = 340.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="BeachSand" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 356.0
+color = Color(0.862745, 0.756863, 0.541176, 1)
+
+[node name="GrassCliff" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 112.0
+color = Color(0.32549, 0.596078, 0.301961, 1)
+
+[node name="ShoreFoam" type="ColorRect" parent="."]
+offset_top = 350.0
+offset_right = 1280.0
+offset_bottom = 362.0
+color = Color(0.82, 0.95, 1, 0.85)
+
+[node name="Seagrass1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(540, 445)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+
+[node name="Seagrass2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(695, 515)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+
+[node name="Seagrass3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(815, 455)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+
+[node name="Seagrass4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(440, 520)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+
+[node name="Coral1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(980, 560)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 32)
+
+[node name="PenyuSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(340, 508)
+texture = ExtResource("8_penyu")
+
+[node name="DugongSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(745, 472)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("7_dugong")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="PoacherNet" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(825, 472)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(0, 32, 64, 32)
+
+[node name="WhirlpoolSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(820, 485)
+texture = ExtResource("6_lamun")
+region_enabled = true
+region_rect = Rect2(64, 32, 64, 32)
+
+[node name="PerahuPemburu" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(890, 485)
+texture = ExtResource("10_poacher_boat")
+
+[node name="PemburuSprite" type="Sprite2D" parent="PerahuPemburu"]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(4, -14)
+texture = SubResource("Atlas_pemburu")
+
+[node name="ImbuSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(820, 435)
+texture = ExtResource("12_imbu")
+
+[node name="PropsYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Palm1" type="StaticBody2D" parent="PropsYSort"]
+position = Vector2(260, 118)
+
+[node name="Sprite2D" type="Sprite2D" parent="PropsYSort/Palm1"]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = SubResource("Atlas_palm")
+
+[node name="Col" type="CollisionShape2D" parent="PropsYSort/Palm1"]
+shape = SubResource("Shape_tree")
+
+[node name="Palm2" type="StaticBody2D" parent="PropsYSort"]
+position = Vector2(980, 122)
+
+[node name="Sprite2D" type="Sprite2D" parent="PropsYSort/Palm2"]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = SubResource("Atlas_palm")
+
+[node name="Col" type="CollisionShape2D" parent="PropsYSort/Palm2"]
+shape = SubResource("Shape_tree")
+
+[node name="Bush1" type="Sprite2D" parent="PropsYSort"]
+texture_filter = 1
+position = Vector2(490, 136)
+texture = SubResource("Atlas_bush")
+
+[node name="Bush2" type="Sprite2D" parent="PropsYSort"]
+texture_filter = 1
+position = Vector2(840, 132)
+texture = SubResource("Atlas_bush")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(180, 220)
+
+[node name="DoorToTown" parent="." instance=ExtResource("3_door")]
+position = Vector2(64, 220)
+scale = Vector2(1.5, 2.5)
+door_id = "from_town"
+target_scene_path = "res://src/world/town/wakatobi.tscn"
+target_door_id = "to_teluk_sombu"
+player_spawn_offset = Vector2(64, 0)
+
+[node name="SignToTown" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(118, 178)
+texture = ExtResource("5_sign")
+
+[node name="Label" type="Label" parent="SignToTown"]
+offset_left = -46.0
+offset_top = -32.0
+offset_right = 88.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "← Kota Wangi-Wangi"
+
+[node name="SeagrassInfoSpot" type="Node2D" parent="."]
+position = Vector2(380, 305)
+
+[node name="Sprite2D" type="Sprite2D" parent="SeagrassInfoSpot"]
+texture_filter = 1
+texture = ExtResource("5_sign")
+
+[node name="Label" type="Label" parent="SeagrassInfoSpot"]
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "Info Padang Lamun"
+
+[node name="SeagrassInteractable" type="Area2D" parent="SeagrassInfoSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("4_interact")
+interactable_name = "Info Padang Lamun"
+
+[node name="Col" type="CollisionShape2D" parent="SeagrassInfoSpot/SeagrassInteractable"]
+shape = SubResource("Shape_interact_sm")
+
+[node name="DugongOverlook" type="Node2D" parent="."]
+position = Vector2(710, 316)
+
+[node name="Label" type="Label" parent="DugongOverlook"]
+offset_left = -64.0
+offset_top = -34.0
+offset_right = 76.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "Amati Dugong ↓"
+horizontal_alignment = 1
+
+[node name="OverlookInteractable" type="Area2D" parent="DugongOverlook"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("4_interact")
+interactable_name = "Amati Teluk Sombu"
+
+[node name="Col" type="CollisionShape2D" parent="DugongOverlook/OverlookInteractable"]
+shape = SubResource("Shape_interact_lg")
+
+[node name="OverlookTouchArea" type="Area2D" parent="DugongOverlook"]
+unique_name_in_owner = true
+
+[node name="Col" type="CollisionShape2D" parent="DugongOverlook/OverlookTouchArea"]
+shape = SubResource("Shape_overlook_touch")
+
+[node name="KayakStation" type="StaticBody2D" parent="."]
+position = Vector2(520, 326)
+
+[node name="KayakSprite" type="Sprite2D" parent="KayakStation"]
+unique_name_in_owner = true
+texture_filter = 1
+texture = ExtResource("9_kayak")
+
+[node name="Col" type="CollisionShape2D" parent="KayakStation"]
+shape = SubResource("Shape_kayak_col")
+
+[node name="KayakInteractable" type="Area2D" parent="KayakStation"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("4_interact")
+interactable_name = "Naiki Kayak (Kejar Pemburu)"
+
+[node name="Col" type="CollisionShape2D" parent="KayakStation/KayakInteractable"]
+shape = SubResource("Shape_interact_lg")
+
+[node name="Collisions" type="StaticBody2D" parent="."]
+
+[node name="BoundTop" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(640, 88)
+shape = SubResource("Shape_h_bound")
+
+[node name="BoundBottom" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(640, 536)
+shape = SubResource("Shape_water_line")
+
+[node name="BoundLeft" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(16, 360)
+shape = SubResource("Shape_v_bound")
+
+[node name="BoundRight" type="CollisionShape2D" parent="Collisions"]
+position = Vector2(1264, 360)
+shape = SubResource("Shape_v_bound")
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Player"

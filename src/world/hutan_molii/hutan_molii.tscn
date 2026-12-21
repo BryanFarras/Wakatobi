@@ -1,0 +1,247 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://src/world/hutan_molii/hutan_molii_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="2_door"]
+[ext_resource type="Script" path="res://src/modular_component/interactions/interactable.gd" id="3_interact"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/mata_air_molii.png" id="4_spring"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/tempurung_air.png" id="5_relic"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/cahaya_petunjuk.png" id="6_wisp"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/signpost_wakatobi.png" id="7_sign"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/bay_props.png" id="8_bayprops"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_wambuliga.png" id="9_wambuliga"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_warga_ibu.png" id="10_warga_ibu"]
+
+[sub_resource type="AtlasTexture" id="Atlas_palm"]
+atlas = ExtResource("8_bayprops")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bush"]
+atlas = ExtResource("8_bayprops")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_wambuliga"]
+atlas = ExtResource("9_wambuliga")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_warga_ibu"]
+atlas = ExtResource("10_warga_ibu")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_h_bound"]
+size = Vector2(1280, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_v_bound"]
+size = Vector2(32, 720)
+
+[sub_resource type="CircleShape2D" id="Shape_spring_col"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="Shape_interact_md"]
+radius = 48.0
+
+[node name="HutanMolii" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="ForestTint" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(0.95, 0.98, 0.95, 1)
+
+[node name="ForestFloor" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.145098, 0.294118, 0.172549, 1)
+
+[node name="ClearingGround" type="ColorRect" parent="."]
+offset_left = 410.0
+offset_top = 130.0
+offset_right = 870.0
+offset_bottom = 420.0
+color = Color(0.247059, 0.415686, 0.25098, 1)
+
+[node name="DirtTrailMain" type="ColorRect" parent="."]
+offset_left = 590.0
+offset_top = 290.0
+offset_right = 690.0
+offset_bottom = 700.0
+color = Color(0.501961, 0.396078, 0.270588, 1)
+
+[node name="DirtTrailWest" type="ColorRect" parent="."]
+offset_left = 300.0
+offset_top = 340.0
+offset_right = 600.0
+offset_bottom = 400.0
+color = Color(0.470588, 0.372549, 0.25098, 1)
+
+[node name="DirtTrailEast" type="ColorRect" parent="."]
+offset_left = 680.0
+offset_top = 340.0
+offset_right = 980.0
+offset_bottom = 400.0
+color = Color(0.470588, 0.372549, 0.25098, 1)
+
+[node name="MataAirMolii" type="StaticBody2D" parent="."]
+position = Vector2(640, 230)
+
+[node name="Sprite2D" type="Sprite2D" parent="MataAirMolii"]
+texture_filter = 1
+texture = ExtResource("4_spring")
+
+[node name="Col" type="CollisionShape2D" parent="MataAirMolii"]
+shape = SubResource("Shape_spring_col")
+
+[node name="CahayaWisp" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(640, 440)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("6_wisp")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="TempurungAirSpot" type="Node2D" parent="."]
+position = Vector2(640, 295)
+
+[node name="TempurungAirSprite" type="Sprite2D" parent="TempurungAirSpot"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_relic")
+
+[node name="Label" type="Label" parent="TempurungAirSpot"]
+offset_left = -64.0
+offset_top = -34.0
+offset_right = 64.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Tempurung Air"
+
+[node name="RelicInteractable" type="Area2D" parent="TempurungAirSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("3_interact")
+interactable_name = "Tempurung Air Tua"
+
+[node name="Col" type="CollisionShape2D" parent="TempurungAirSpot/RelicInteractable"]
+shape = SubResource("Shape_interact_md")
+
+[node name="MemoryGroup" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="MemoryWambuliga" type="Sprite2D" parent="MemoryGroup"]
+texture_filter = 1
+modulate = Color(0.75, 0.94, 1, 0.85)
+position = Vector2(560, 248)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_wambuliga")
+
+[node name="MemoryWarga1" type="Sprite2D" parent="MemoryGroup"]
+texture_filter = 1
+modulate = Color(0.78, 0.92, 1, 0.82)
+position = Vector2(710, 240)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_warga_ibu")
+
+[node name="MemoryWarga2" type="Sprite2D" parent="MemoryGroup"]
+texture_filter = 1
+modulate = Color(0.78, 0.92, 1, 0.82)
+position = Vector2(745, 268)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_warga_ibu")
+
+[node name="FoliageProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="TreeNW" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(220, 150)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_palm")
+
+[node name="TreeNE" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(1040, 150)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_palm")
+
+[node name="TreeSW" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(250, 520)
+scale = Vector2(1.25, 1.25)
+texture = SubResource("Atlas_palm")
+
+[node name="TreeSE" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(1030, 520)
+scale = Vector2(1.25, 1.25)
+texture = SubResource("Atlas_palm")
+
+[node name="Bush1" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(465, 220)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_bush")
+
+[node name="Bush2" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(820, 220)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_bush")
+
+[node name="Bush3" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(460, 480)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_bush")
+
+[node name="Bush4" type="Sprite2D" parent="FoliageProps"]
+texture_filter = 1
+position = Vector2(825, 480)
+scale = Vector2(1.3, 1.3)
+texture = SubResource("Atlas_bush")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(640, 580)
+
+[node name="DoorToWambuliga" parent="." instance=ExtResource("2_door")]
+position = Vector2(640, 670)
+scale = Vector2(2.6, 1.6)
+door_id = "from_wambuliga"
+target_scene_path = "res://src/world/pantai_wambuliga/pantai_wambuliga.tscn"
+target_door_id = "to_hutan_molii"
+player_spawn_offset = Vector2(0, -56)
+
+[node name="SignToBeach" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(704, 620)
+texture = ExtResource("7_sign")
+
+[node name="Label" type="Label" parent="SignToBeach"]
+offset_left = -64.0
+offset_top = -32.0
+offset_right = 112.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "↓ Pantai Wambuliga"
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(640, 24)
+shape = SubResource("Shape_h_bound")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(640, 704)
+shape = SubResource("Shape_h_bound")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(24, 360)
+shape = SubResource("Shape_v_bound")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1256, 360)
+shape = SubResource("Shape_v_bound")

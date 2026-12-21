@@ -1,0 +1,261 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://src/world/walillah_realm/walillah_realm_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://src/systems/quests/quest_world_manager.gd" id="2_qwm"]
+[ext_resource type="Shader" uid="uid://dnluwiiah1wnt" path="res://shaders/water3.gdshader" id="3_water"]
+[ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="4_door"]
+[ext_resource type="Script" path="res://src/modular_component/interactions/interactable.gd" id="5_interact"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/peti_walillah.png" id="6_peti"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/kain_rindi_walillah.png" id="7_rindi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/cahaya_petunjuk.png" id="8_cahaya"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_wambuliga.png" id="9_wambuliga"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/imbu_emerge.png" id="10_imbu"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/hiu_kuning.png" id="11_hiu"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/quest3/walillah_ambient.wav" id="12_amb_dark"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/quest3/walillah_restore.wav" id="13_restore"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abyss"]
+shader = ExtResource("3_water")
+shader_parameter/WATER_COL = Color(0.05, 0.14, 0.28, 1)
+shader_parameter/WATER2_COL = Color(0.03, 0.08, 0.18, 1)
+shader_parameter/FOAM_COL = Color(0.24, 0.72, 0.85, 0.75)
+shader_parameter/distortion_speed = 0.85
+shader_parameter/tile = Vector2(2.0, 1.2)
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_wambuliga"]
+atlas = ExtResource("9_wambuliga")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_corridor_h"]
+size = Vector2(1600, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_corridor_v"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="Shape_echo_zone"]
+size = Vector2(96, 260)
+
+[sub_resource type="CircleShape2D" id="Shape_peti_col"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="Shape_interact_peti"]
+radius = 58.0
+
+[node name="WalillahRealm" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="WalillahFilter" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(0.08, 0.12, 0.28, 1)
+
+[node name="DarkAmbientAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("12_amb_dark")
+autoplay = true
+
+[node name="RestoreMusicAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("13_restore")
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="QuestWorldManager" type="Node2D" parent="." node_paths=PackedStringArray("walillah_filter", "dark_ambient_audio", "normal_music_player")]
+unique_name_in_owner = true
+script = ExtResource("2_qwm")
+walillah_filter = NodePath("../WalillahFilter")
+dark_ambient_audio = NodePath("../DarkAmbientAudio")
+normal_music_player = NodePath("../RestoreMusicAudio")
+
+[node name="AbyssVoid" type="ColorRect" parent="."]
+offset_right = 1600.0
+offset_bottom = 720.0
+color = Color(0.015, 0.025, 0.06, 1)
+
+[node name="WaterBackdrop" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_abyss")
+offset_right = 1600.0
+offset_bottom = 720.0
+color = Color(1, 1, 1, 0.72)
+
+[node name="CorridorGlowEdge" type="ColorRect" parent="."]
+offset_left = 40.0
+offset_top = 248.0
+offset_right = 1480.0
+offset_bottom = 472.0
+color = Color(0.14, 0.54, 0.68, 0.28)
+
+[node name="CorridorPath" type="ColorRect" parent="."]
+offset_left = 48.0
+offset_top = 256.0
+offset_right = 1472.0
+offset_bottom = 464.0
+color = Color(0.07, 0.14, 0.24, 0.88)
+
+[node name="SanctuaryRing" type="ColorRect" parent="."]
+offset_left = 1230.0
+offset_top = 230.0
+offset_right = 1485.0
+offset_bottom = 490.0
+color = Color(0.16, 0.48, 0.62, 0.35)
+
+[node name="Beacons" type="Node2D" parent="."]
+
+[node name="Beacon1" type="Sprite2D" parent="Beacons"]
+texture_filter = 1
+position = Vector2(300, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Beacon2" type="Sprite2D" parent="Beacons"]
+texture_filter = 1
+position = Vector2(560, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Beacon3" type="Sprite2D" parent="Beacons"]
+texture_filter = 1
+position = Vector2(820, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Beacon4" type="Sprite2D" parent="Beacons"]
+texture_filter = 1
+position = Vector2(1080, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Beacon5" type="Sprite2D" parent="Beacons"]
+texture_filter = 1
+position = Vector2(1300, 360)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("8_cahaya")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="MemoryEchoZone1" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(420, 360)
+
+[node name="Col" type="CollisionShape2D" parent="MemoryEchoZone1"]
+shape = SubResource("Shape_echo_zone")
+
+[node name="MemoryEchoZone2" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(760, 360)
+
+[node name="Col" type="CollisionShape2D" parent="MemoryEchoZone2"]
+shape = SubResource("Shape_echo_zone")
+
+[node name="MemoryEchoZone3" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(1100, 360)
+
+[node name="Col" type="CollisionShape2D" parent="MemoryEchoZone3"]
+shape = SubResource("Shape_echo_zone")
+
+[node name="RindiBannerNorth" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1360, 265)
+texture = ExtResource("7_rindi")
+
+[node name="RindiBannerSouth" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1360, 455)
+texture = ExtResource("7_rindi")
+
+[node name="PetiSpot" type="StaticBody2D" parent="."]
+position = Vector2(1360, 360)
+
+[node name="PetiWalillah" type="Sprite2D" parent="PetiSpot"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_peti")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 48)
+
+[node name="Col" type="CollisionShape2D" parent="PetiSpot"]
+shape = SubResource("Shape_peti_col")
+
+[node name="Label" type="Label" parent="PetiSpot"]
+offset_left = -76.0
+offset_top = -54.0
+offset_right = 76.0
+offset_bottom = -34.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "Peti Kebenaran"
+
+[node name="PetiInteractable" type="Area2D" parent="PetiSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("5_interact")
+interactable_name = "Peti Kebenaran Terakhir"
+
+[node name="Col" type="CollisionShape2D" parent="PetiSpot/PetiInteractable"]
+shape = SubResource("Shape_interact_peti")
+
+[node name="ImbuSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(1265, 290)
+texture = ExtResource("10_imbu")
+
+[node name="HiuKuningSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(1275, 425)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("11_hiu")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="WambuligaSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(1310, 360)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("Atlas_wambuliga")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(150, 360)
+
+[node name="DoorToWambuliga" parent="." instance=ExtResource("4_door")]
+unique_name_in_owner = true
+position = Vector2(64, 360)
+scale = Vector2(1.5, 2.5)
+door_id = "from_wambuliga"
+target_scene_path = "res://src/world/pantai_wambuliga/pantai_wambuliga.tscn"
+target_door_id = "from_walillah"
+player_spawn_offset = Vector2(64, 0)
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(800, 210)
+shape = SubResource("Shape_corridor_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(800, 510)
+shape = SubResource("Shape_corridor_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(16, 360)
+shape = SubResource("Shape_corridor_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1504, 360)
+shape = SubResource("Shape_corridor_v")

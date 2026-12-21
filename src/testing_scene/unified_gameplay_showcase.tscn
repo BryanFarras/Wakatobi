@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/testing_scene/unified_gameplay_showcase.gd" id="1_showcase"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="2_pcam"]
+[ext_resource type="PackedScene" path="res://src/helpers/water_terrain_zone.tscn" id="3_waterzone"]
+[ext_resource type="PackedScene" path="res://src/helpers/gameplay_trigger.tscn" id="4_trigger"]
+[ext_resource type="PackedScene" uid="uid://bnt7h6hdfyb6t" path="res://src/entities/npcs/base_npc/base_npc.tscn" id="5_npc"]
+[ext_resource type="Script" path="res://src/modular_component/events/commands/show_text_command.gd" id="6_cmd_text"]
+[ext_resource type="Script" path="res://src/modular_component/events/commands/inventory_command.gd" id="7_cmd_inv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shore_box"]
+size = Vector2(720, 620)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_water_box"]
+size = Vector2(640, 540)
+
+[sub_resource type="Resource" id="Resource_npc_cmd_1"]
+script = ExtResource("6_cmd_text")
+speaker_name = "Pemandu Wakatobi"
+text_content = "Selamat datang di Wakatobi! Tekan [M] untuk naik/turun Sepeda, masuk air untuk Auto-Surf Kayak, [J] untuk Almanak, [I] untuk Tas, dan [F1] untuk Dev Helper."
+
+[sub_resource type="Resource" id="Resource_npc_cmd_2"]
+script = ExtResource("7_cmd_inv")
+action = 0
+item_id = "bawang"
+quantity = 1
+
+[node name="UnifiedGameplayShowcase" type="Node2D" node_paths=PackedStringArray("sky_pcam", "walillah_filter", "player_hud")]
+script = ExtResource("1_showcase")
+sky_pcam = NodePath("SkyPCam")
+walillah_filter = NodePath("WalillahFilter")
+player_hud = NodePath("PlayerHUD")
+
+[node name="WalillahFilter" type="CanvasModulate" parent="."]
+
+[node name="SkyPCam" type="Node2D" parent="."]
+position = Vector2(760, 260)
+script = ExtResource("2_pcam")
+zoom = Vector2(1.4, 1.4)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 1600.0
+offset_bottom = 950.0
+color = Color(0.18, 0.36, 0.22, 1)
+
+[node name="ShoreSandVisual" type="ColorRect" parent="."]
+offset_left = 680.0
+offset_top = 40.0
+offset_right = 1400.0
+offset_bottom = 660.0
+color = Color(0.84, 0.76, 0.56, 1)
+
+[node name="DeepWaterVisual" type="ColorRect" parent="."]
+offset_left = 720.0
+offset_top = 80.0
+offset_right = 1360.0
+offset_bottom = 620.0
+color = Color(0.09, 0.32, 0.52, 1)
+
+[node name="WoodenPierVisual" type="ColorRect" parent="."]
+offset_left = 590.0
+offset_top = 310.0
+offset_right = 800.0
+offset_bottom = 370.0
+color = Color(0.45, 0.29, 0.16, 1)
+
+[node name="TerrainZones" type="Node2D" parent="."]
+
+[node name="ShoreZone" parent="TerrainZones" instance=ExtResource("3_waterzone")]
+position = Vector2(1040, 350)
+zone_type = "shore"
+
+[node name="CollisionShape2D" parent="TerrainZones/ShoreZone" index="0"]
+shape = SubResource("RectangleShape2D_shore_box")
+
+[node name="WaterZone" parent="TerrainZones" instance=ExtResource("3_waterzone")]
+position = Vector2(1040, 350)
+zone_type = "water"
+
+[node name="CollisionShape2D" parent="TerrainZones/WaterZone" index="0"]
+shape = SubResource("RectangleShape2D_water_box")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(360, 340)
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="FishingPierTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(760, 320)
+interactable_name = "Dermaga Memancing (2-Stage)"
+action_type = 0
+
+[node name="Label" type="Label" parent="Triggers/FishingPierTrigger"]
+offset_left = -70.0
+offset_top = -36.0
+offset_right = 70.0
+offset_bottom = -14.0
+text = "Memancing"
+horizontal_alignment = 1
+
+[node name="DivingPierTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(760, 380)
+interactable_name = "Dermaga Menyelam"
+action_type = 3
+
+[node name="Label" type="Label" parent="Triggers/DivingPierTrigger"]
+offset_left = -70.0
+offset_top = 18.0
+offset_right = 70.0
+offset_bottom = 40.0
+text = "Menyelam"
+horizontal_alignment = 1
+
+[node name="CookingStoveTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(220, 220)
+interactable_name = "Tungku Masak (Sup Parende)"
+action_type = 2
+cooking_dish_name = "Sup Parende"
+cooking_require_ingredients = true
+
+[node name="Label" type="Label" parent="Triggers/CookingStoveTrigger"]
+offset_left = -70.0
+offset_top = -36.0
+offset_right = 70.0
+offset_bottom = -14.0
+text = "Tungku Masak"
+horizontal_alignment = 1
+
+[node name="SupplyChestTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(120, 220)
+interactable_name = "Peti Bahan Masak"
+action_type = 7
+give_item_ids = PackedStringArray("ikan_kakaktua", "bawang", "serai", "cabai", "singkong")
+
+[node name="Label" type="Label" parent="Triggers/SupplyChestTrigger"]
+offset_left = -70.0
+offset_top = -36.0
+offset_right = 70.0
+offset_bottom = -14.0
+text = "Ambil Bahan"
+horizontal_alignment = 1
+
+[node name="AlmanacDeskTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(220, 440)
+interactable_name = "Meja Almanak Wakatobi"
+action_type = 5
+
+[node name="Label" type="Label" parent="Triggers/AlmanacDeskTrigger"]
+offset_left = -70.0
+offset_top = -36.0
+offset_right = 70.0
+offset_bottom = -14.0
+text = "Almanak [J]"
+horizontal_alignment = 1
+
+[node name="WalillahAltarTrigger" parent="Triggers" instance=ExtResource("4_trigger")]
+position = Vector2(360, 480)
+interactable_name = "Altar Gerbang Walillah"
+action_type = 6
+
+[node name="Label" type="Label" parent="Triggers/WalillahAltarTrigger"]
+offset_left = -80.0
+offset_top = -36.0
+offset_right = 80.0
+offset_bottom = -14.0
+text = "Realm Shift"
+horizontal_alignment = 1
+
+[node name="PemanduNPC" parent="." instance=ExtResource("5_npc")]
+position = Vector2(460, 240)
+is_static = true
+
+[node name="EventInteractable" parent="PemanduNPC" index="3"]
+entity_name = "Pemandu Wakatobi"
+event_sequence = Array[Resource]([SubResource("Resource_npc_cmd_1"), SubResource("Resource_npc_cmd_2")])
+
+[node name="PlayerHUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ControlsHint" type="Label" parent="PlayerHUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "KONTROL UNIFIED GAMEPLAY:
+WASD/Arrow: Jalan | Shift: Lari | E: Interaksi
+M: Sepeda/Kayak | Masuk Air: Auto-Surf Kayak
+I: Inventory | J: Almanak | F1: Dev Helper Panel"
+horizontal_alignment = 2
+
+[editable path="TerrainZones/ShoreZone"]
+[editable path="TerrainZones/WaterZone"]
+[editable path="PemanduNPC"]

@@ -82,6 +82,7 @@ var current_state: GameState = GameState.START_SCREEN
 var selected_profile: FishProfile = FishProfile.MEDIUM_SMOOTH
 var track_height: float = 0.0
 var time_passed: float = 0.0
+var _active_touch_points: Dictionary = {}
 
 func _ready() -> void:
 	# Connect difficulty select buttons
@@ -92,6 +93,21 @@ func _ready() -> void:
 	
 	# Connect restart button
 	restart_button.pressed.connect(_on_restart_pressed)
+	
+	if instruction_label:
+		instruction_label.text = "Tahan layar / Klik / Spasi agar pelampung tetap di atas ikan!"
+
+	var vbox := get_node_or_null("GamePanel/VBoxContainer")
+	if vbox and not vbox.has_node("BtnCancelFishing"):
+		var cancel_btn := Button.new()
+		cancel_btn.name = "BtnCancelFishing"
+		cancel_btn.text = "Batal"
+		cancel_btn.custom_minimum_size = Vector2(0, 44)
+		cancel_btn.pressed.connect(func():
+			if current_state == GameState.PLAYING or current_state == GameState.START_SCREEN:
+				end_game(false)
+		)
+		vbox.add_child(cancel_btn)
 	
 	# Duplicate styleboxes for progress bar and bobber to prevent altering global theme/resources
 	if player_bobber.has_theme_stylebox_override("panel"):
@@ -138,6 +154,7 @@ func reset_game() -> void:
 ## Commences the active reel phase of the mini-game.
 func start_game() -> void:
 	current_state = GameState.PLAYING
+	_active_touch_points.clear()
 	current_progress = starting_progress
 	bobber_velocity = 0.0
 	fish_timer = 0.0
@@ -166,6 +183,22 @@ func _update_difficulty_buttons_ui() -> void:
 	hard_btn.modulate = active_color if selected_profile == FishProfile.HARD_ERRATIC else inactive_color
 	legend_btn.modulate = active_color if selected_profile == FishProfile.LEGENDARY_CHAOTIC else inactive_color
 
+func _input(event: InputEvent) -> void:
+	if current_state != GameState.PLAYING:
+		return
+	if event is InputEventScreenTouch:
+		var ev := event as InputEventScreenTouch
+		if ev.pressed:
+			_active_touch_points[ev.index] = true
+		else:
+			_active_touch_points.erase(ev.index)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and (current_state == GameState.PLAYING or current_state == GameState.START_SCREEN):
+		end_game(false)
+		get_viewport().set_input_as_handled()
+
 func _process(delta: float) -> void:
 	if current_state != GameState.PLAYING:
 		return
@@ -183,8 +216,12 @@ func _process(delta: float) -> void:
 
 ## Simulates gravity, thrust, damping and bouncing for the player green bar.
 func _update_bobber_physics(delta: float) -> void:
-	# Input checking: Holds space/enter or clicks/holds mouse left button
-	var is_thrusting = Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	# Input checking: Holds space/enter, mouse left button, or any screen touch
+	var is_thrusting := (
+		Input.is_action_pressed("ui_accept")
+		or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		or not _active_touch_points.is_empty()
+	)
 	
 	if is_thrusting:
 		bobber_velocity -= thrust * delta
@@ -325,6 +362,7 @@ func _update_game_logic(delta: float) -> void:
 
 ## Ends the active reel, triggers relevant signals, and prompts user to restart.
 func end_game(success: bool) -> void:
+	_active_touch_points.clear()
 	if success:
 		current_state = GameState.WON
 		status_label.text = "SUCCESS!"

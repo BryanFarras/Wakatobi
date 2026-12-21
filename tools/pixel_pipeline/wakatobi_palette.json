@@ -1,0 +1,41 @@
+{
+  "name": "Wakatobi Master Palette",
+  "version": "1.0",
+  "source_references": [
+    "assets/textures/characters/Wakatobi-MC.png",
+    "assets/textures/environment/Bay.png",
+    "assets/textures/environment/rumah_1.png",
+    "assets/textures/environment/rumah_2.png",
+    "assets/textures/environment/Rumah_3.png",
+    "assets/textures/environment/Rumah_4.png",
+    "assets/textures/environment/grass.png",
+    "assets/textures/environment/dirt.png",
+    "assets/textures/environment/concrete.png",
+    "assets/textures/environment/bridge.png",
+    "assets/textures/items/kasuami.png",
+    "assets/textures/items/sup_parende.png",
+    "assets/textures/fish/ikan_kakatua.png"
+  ],
+  "ramps": {
+    "ink": ["#181818", "#2d2a32", "#4a4650"],
+    "skin_fair": ["#c97748", "#e79452", "#ffd6ad", "#ffe9cf"],
+    "skin_tan": ["#9e5735", "#cc7a4b", "#ebb07d", "#fad4ab"],
+    "skin_deep": ["#6b3922", "#8f5233", "#b8744c", "#d69469"],
+    "hair_dark": ["#181818", "#28222a", "#443a48", "#615466"],
+    "hair_mc": ["#3a233f", "#52315a", "#5a634a", "#838c70"],
+    "hair_silver": ["#5b636b", "#8a949e", "#bcc9d3", "#e4f2f5"],
+    "hair_chestnut": ["#3b2016", "#603524", "#8f563b", "#b87652"],
+    "ocean_shallow": ["#0d5a73", "#1d7a96", "#3da3bd", "#7ed6e6"],
+    "ocean_deep": ["#0f2438", "#1a3c59", "#2a5d82", "#518bb3"],
+    "coastal_blue": ["#121e67", "#3645a8", "#5b6ee1", "#8ba0ff"],
+    "flora_green": ["#1e522d", "#377d3f", "#6da146", "#b4d948"],
+    "sand_earth": ["#9c7648", "#c69e64", "#d4a96c", "#e8c88c"],
+    "wood_warm": ["#47261c", "#663931", "#8f563b", "#b87a52"],
+    "ivory_wall": ["#867c66", "#bfad8d", "#f2ebdc", "#fcfae9"],
+    "concrete_stone": ["#66643d", "#8c8966", "#a9a78e", "#b8b9ab"],
+    "turmeric_gold": ["#9c5e08", "#d48814", "#fcaf03", "#ffe066"],
+    "terracotta": ["#702911", "#963d1e", "#d06037", "#eb895e"],
+    "crimson_karia": ["#520404", "#920f0f", "#c92a2a", "#eb5c52"],
+    "tenun_maroon": ["#331424", "#5c223c", "#8c3556", "#ba597c"]
+  }
+}

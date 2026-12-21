@@ -44,7 +44,9 @@ signal player_fainted
 # Internal State Variables
 var current_oxygen: float = 100.0
 var current_weight: float = 0.0
+var current_depth: float = 0.0
 var score: int = 0
+var collected_items: Array[Dictionary] = []
 var is_dashing: bool = false
 var is_fainted: bool = false
 var is_interacting: bool = false # Managed by InteractingComponent compatibility
@@ -87,11 +89,19 @@ func _physics_process(delta: float) -> void:
 	# Handle Oxygen depletion
 	_handle_oxygen(delta)
 
-	# Get movement input (8-way)
+	# Get movement input (8-way keyboard + virtual joystick)
 	var input_vector := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var touch_vec := TouchInputManager.get_move_vector() if TouchInputManager else Vector2.ZERO
+	if touch_vec.length_squared() > input_vector.length_squared():
+		input_vector = touch_vec
 	
 	# Determine dash state
-	is_dashing = input_vector.length() > 0 and (Input.is_action_pressed("ui_select") or Input.is_key_pressed(KEY_SHIFT))
+	is_dashing = input_vector.length() > 0 and (
+		Input.is_action_pressed("ui_select")
+		or Input.is_action_pressed("sprint")
+		or Input.is_key_pressed(KEY_SHIFT)
+		or (TouchInputManager != null and TouchInputManager.is_sprint_held())
+	)
 
 	# Calculate movement target
 	if input_vector.length() > 0:
@@ -157,7 +167,7 @@ func _handle_visuals(delta: float) -> void:
 		visuals.rotation = lerp_angle(visuals.rotation, 0.0, 6.0 * delta)
 
 func _handle_depth() -> void:
-	var current_depth = max(0.0, (global_position.y - water_surface_y) * depth_scale)
+	current_depth = max(0.0, (global_position.y - water_surface_y) * depth_scale)
 	depth_changed.emit(current_depth)
 
 func _get_weight_speed_multiplier() -> float:
@@ -210,3 +220,15 @@ func add_score(amount: int) -> void:
 	score += amount
 	score_changed.emit(score)
 	print("Score increased: %s (total: %s)" % [amount, score])
+
+func record_collected_item(item_id: String, item_name: String, weight_val: float, value: int) -> void:
+	if is_fainted:
+		return
+	collected_items.append({
+		"id": item_id,
+		"name": item_name,
+		"weight": weight_val,
+		"value": value
+	})
+	add_cargo_weight(weight_val)
+	add_score(value)

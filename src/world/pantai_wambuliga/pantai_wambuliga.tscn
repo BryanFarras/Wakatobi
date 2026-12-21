@@ -1,0 +1,494 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://src/world/pantai_wambuliga/pantai_wambuliga_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://src/systems/quests/quest_world_manager.gd" id="2_qwm"]
+[ext_resource type="Shader" uid="uid://dnluwiiah1wnt" path="res://shaders/water3.gdshader" id="3_water"]
+[ext_resource type="PackedScene" uid="uid://31gbi4k0x2eh" path="res://src/world/door.tscn" id="4_door"]
+[ext_resource type="Script" path="res://src/modular_component/interactions/interactable.gd" id="5_interact"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/signpost_wakatobi.png" id="6_sign"]
+[ext_resource type="Texture2D" path="res://assets/textures/environment/bay_props.png" id="7_bayprops"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_tetua_adat.png" id="8_tetua"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_wambuliga.png" id="9_wambuliga"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_wa_ode.png" id="10_waode"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_ketua_lingkungan.png" id="11_ketua"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_kakek_asing.png" id="12_kakek"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_warga_ibu.png" id="13_wibu"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/$npc_warga_bapak.png" id="14_wbapak"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/batu_sumpah.png" id="15_batu"]
+[ext_resource type="Texture2D" path="res://assets/textures/items/pecahan_kaca_rindi.png" id="16_kaca"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/gerbang_walillah.png" id="17_gerbang"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/kain_rindi_walillah.png" id="18_rindi"]
+[ext_resource type="Texture2D" path="res://assets/textures/props/cahaya_petunjuk.png" id="19_cahaya"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/imbu_emerge.png" id="20_imbu"]
+[ext_resource type="Texture2D" path="res://assets/textures/creatures/hiu_kuning.png" id="21_hiu"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/quest3/walillah_ambient.wav" id="22_amb_dark"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambience/amb_beach1.mp3" id="23_amb_norm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sea"]
+shader = ExtResource("3_water")
+shader_parameter/WATER_COL = Color(0.14, 0.45, 0.64, 1)
+shader_parameter/WATER2_COL = Color(0.09, 0.34, 0.52, 1)
+shader_parameter/FOAM_COL = Color(0.75, 0.92, 0.98, 1)
+shader_parameter/distortion_speed = 1.3
+shader_parameter/tile = Vector2(1.5, 1.5)
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_palm"]
+atlas = ExtResource("7_bayprops")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bush"]
+atlas = ExtResource("7_bayprops")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_tetua"]
+atlas = ExtResource("8_tetua")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_wambuliga"]
+atlas = ExtResource("9_wambuliga")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_waode"]
+atlas = ExtResource("10_waode")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_ketua"]
+atlas = ExtResource("11_ketua")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_kakek"]
+atlas = ExtResource("12_kakek")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_wibu"]
+atlas = ExtResource("13_wibu")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_wbapak"]
+atlas = ExtResource("14_wbapak")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_h_bound"]
+size = Vector2(1280, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_v_bound"]
+size = Vector2(32, 720)
+
+[sub_resource type="RectangleShape2D" id="Shape_water_block"]
+size = Vector2(1280, 340)
+
+[sub_resource type="CircleShape2D" id="Shape_interact_md"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="Shape_npc_col"]
+radius = 12.0
+
+[node name="PantaiWambuliga" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="WalillahFilter" type="CanvasModulate" parent="."]
+unique_name_in_owner = true
+color = Color(1, 1, 1, 1)
+
+[node name="DarkAmbientAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("22_amb_dark")
+
+[node name="NormalAmbienceAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("23_amb_norm")
+autoplay = true
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="QuestWorldManager" type="Node2D" parent="." node_paths=PackedStringArray("walillah_filter", "dark_ambient_audio", "normal_music_player")]
+unique_name_in_owner = true
+script = ExtResource("2_qwm")
+walillah_filter = NodePath("../WalillahFilter")
+dark_ambient_audio = NodePath("../DarkAmbientAudio")
+normal_music_player = NodePath("../NormalAmbienceAudio")
+
+[node name="OceanWater" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_sea")
+offset_top = 350.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="BeachSand" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 365.0
+color = Color(0.870588, 0.768627, 0.560784, 1)
+
+[node name="GrassBank" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 110.0
+color = Color(0.309804, 0.572549, 0.286275, 1)
+
+[node name="ShoreFoam" type="ColorRect" parent="."]
+offset_top = 356.0
+offset_right = 1280.0
+offset_bottom = 368.0
+color = Color(0.84, 0.95, 1, 0.85)
+
+[node name="MistOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.75, 0.82, 0.92, 0)
+
+[node name="ImbuSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(720, 460)
+texture = ExtResource("20_imbu")
+
+[node name="HiuKuningSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(880, 465)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("21_hiu")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="WambuligaSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(580, 345)
+scale = Vector2(1.45, 1.45)
+texture = SubResource("Atlas_wambuliga")
+
+[node name="LightOrb1" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(720, 430)
+texture = ExtResource("19_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="LightOrb2" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(720, 430)
+texture = ExtResource("19_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="LightOrb3" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(720, 430)
+texture = ExtResource("19_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="LightOrb4" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(720, 430)
+texture = ExtResource("19_cahaya")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="EnvironmentProps" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Palm1" type="Sprite2D" parent="EnvironmentProps"]
+texture_filter = 1
+position = Vector2(240, 108)
+texture = SubResource("Atlas_palm")
+
+[node name="Palm2" type="Sprite2D" parent="EnvironmentProps"]
+texture_filter = 1
+position = Vector2(880, 110)
+texture = SubResource("Atlas_palm")
+
+[node name="Bush1" type="Sprite2D" parent="EnvironmentProps"]
+texture_filter = 1
+position = Vector2(510, 118)
+texture = SubResource("Atlas_bush")
+
+[node name="Bush2" type="Sprite2D" parent="EnvironmentProps"]
+texture_filter = 1
+position = Vector2(690, 120)
+texture = SubResource("Atlas_bush")
+
+[node name="TetuaAdatSpot" type="StaticBody2D" parent="."]
+position = Vector2(420, 245)
+
+[node name="Sprite2D" type="Sprite2D" parent="TetuaAdatSpot"]
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = SubResource("Atlas_tetua")
+
+[node name="Col" type="CollisionShape2D" parent="TetuaAdatSpot"]
+shape = SubResource("Shape_npc_col")
+
+[node name="Label" type="Label" parent="TetuaAdatSpot"]
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 48.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Tetua Adat"
+
+[node name="TetuaInteractable" type="Area2D" parent="TetuaAdatSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("5_interact")
+interactable_name = "Tetua Adat"
+
+[node name="Col" type="CollisionShape2D" parent="TetuaAdatSpot/TetuaInteractable"]
+shape = SubResource("Shape_interact_md")
+
+[node name="GatheringNPCs" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="WaOde" type="Sprite2D" parent="GatheringNPCs"]
+texture_filter = 1
+position = Vector2(315, 255)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("Atlas_waode")
+
+[node name="KetuaLingkungan" type="Sprite2D" parent="GatheringNPCs"]
+texture_filter = 1
+position = Vector2(360, 230)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("Atlas_ketua")
+
+[node name="KakekAsing" type="Sprite2D" parent="GatheringNPCs"]
+texture_filter = 1
+position = Vector2(485, 232)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("Atlas_kakek")
+
+[node name="WargaIbu" type="Sprite2D" parent="GatheringNPCs"]
+texture_filter = 1
+position = Vector2(530, 258)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("Atlas_wibu")
+
+[node name="WargaBapak" type="Sprite2D" parent="GatheringNPCs"]
+texture_filter = 1
+position = Vector2(275, 240)
+scale = Vector2(1.35, 1.35)
+texture = SubResource("Atlas_wbapak")
+
+[node name="BatuSumpahSpot" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(580, 310)
+
+[node name="BatuSumpahSprite" type="Sprite2D" parent="BatuSumpahSpot"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("15_batu")
+
+[node name="Label" type="Label" parent="BatuSumpahSpot"]
+offset_left = -56.0
+offset_top = -34.0
+offset_right = 56.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Batu Sumpah"
+
+[node name="BatuSumpahInteractable" type="Area2D" parent="BatuSumpahSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("5_interact")
+interactable_name = "Batu Sumpah Wambuliga"
+
+[node name="Col" type="CollisionShape2D" parent="BatuSumpahSpot/BatuSumpahInteractable"]
+shape = SubResource("Shape_interact_md")
+
+[node name="PecahanKacaSpot" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(860, 332)
+
+[node name="PecahanKacaSprite" type="Sprite2D" parent="PecahanKacaSpot"]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("16_kaca")
+
+[node name="Label" type="Label" parent="PecahanKacaSpot"]
+offset_left = -76.0
+offset_top = -34.0
+offset_right = 76.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Pecahan Rindi Walillah"
+
+[node name="PecahanKacaInteractable" type="Area2D" parent="PecahanKacaSpot"]
+unique_name_in_owner = true
+collision_layer = 2
+script = ExtResource("5_interact")
+interactable_name = "Pecahan Kaca Rindi Walillah"
+
+[node name="Col" type="CollisionShape2D" parent="PecahanKacaSpot/PecahanKacaInteractable"]
+shape = SubResource("Shape_interact_md")
+
+[node name="GerbangWalillahNode" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(1015, 292)
+
+[node name="RindiLeft" type="Sprite2D" parent="GerbangWalillahNode"]
+texture_filter = 1
+position = Vector2(-78, 12)
+texture = ExtResource("18_rindi")
+
+[node name="RindiRight" type="Sprite2D" parent="GerbangWalillahNode"]
+texture_filter = 1
+position = Vector2(78, 12)
+texture = ExtResource("18_rindi")
+
+[node name="GerbangSprite" type="Sprite2D" parent="GerbangWalillahNode"]
+texture_filter = 1
+texture = ExtResource("17_gerbang")
+
+[node name="Label" type="Label" parent="GerbangWalillahNode"]
+offset_left = -84.0
+offset_top = -82.0
+offset_right = 84.0
+offset_bottom = -60.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "Gerbang Walillah"
+
+[node name="DoorToWalillah" parent="GerbangWalillahNode" instance=ExtResource("4_door")]
+unique_name_in_owner = true
+scale = Vector2(1.8, 1.8)
+door_id = "from_walillah"
+target_scene_path = "res://src/world/walillah_realm/walillah_realm.tscn"
+target_door_id = "from_wambuliga"
+player_spawn_offset = Vector2(-64, 16)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(180, 240)
+
+[node name="DoorToTown" parent="." instance=ExtResource("4_door")]
+position = Vector2(64, 240)
+scale = Vector2(1.5, 2.5)
+door_id = "from_town"
+target_scene_path = "res://src/world/town/wakatobi.tscn"
+target_door_id = "to_wambuliga"
+player_spawn_offset = Vector2(64, 0)
+
+[node name="SignToTown" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(124, 194)
+texture = ExtResource("6_sign")
+
+[node name="Label" type="Label" parent="SignToTown"]
+offset_left = -46.0
+offset_top = -32.0
+offset_right = 96.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "← Kota Wangi-Wangi"
+
+[node name="DoorToHutanMolii" parent="." instance=ExtResource("4_door")]
+position = Vector2(1120, 76)
+scale = Vector2(2.4, 1.6)
+door_id = "to_hutan_molii"
+target_scene_path = "res://src/world/hutan_molii/hutan_molii.tscn"
+target_door_id = "from_wambuliga"
+player_spawn_offset = Vector2(0, 56)
+
+[node name="SignHutanMolii" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1056, 114)
+texture = ExtResource("6_sign")
+
+[node name="Label" type="Label" parent="SignHutanMolii"]
+offset_left = -76.0
+offset_top = -32.0
+offset_right = 92.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 11
+text = "↑ Hutan Bungi (Moli'i)"
+
+[node name="OathOverlayLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 92
+visible = false
+
+[node name="LeftOathPanel" type="PanelContainer" parent="OathOverlayLayer"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = -120.0
+offset_right = 332.0
+offset_bottom = -36.0
+grow_vertical = 2
+
+[node name="LeftOathLabel" type="Label" parent="OathOverlayLayer/LeftOathPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "\"Jika aku bersalah,
+biarlah laut mengambilku.\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RightOathPanel" type="PanelContainer" parent="OathOverlayLayer"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -332.0
+offset_top = -120.0
+offset_right = -28.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="RightOathLabel" type="Label" parent="OathOverlayLayer/RightOathPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "\"Jika aku tidak bersalah,
+biarlah laut mengembalikanku.\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(640, 16)
+shape = SubResource("Shape_h_bound")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(640, 704)
+shape = SubResource("Shape_h_bound")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(16, 360)
+shape = SubResource("Shape_v_bound")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1264, 360)
+shape = SubResource("Shape_v_bound")
+
+[node name="WaterLine" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(640, 535)
+shape = SubResource("Shape_water_block")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BaseQuest" load_steps=4 format=3]
+
+[ext_resource type="Resource" path="res://src/systems/dialogue/dialogue_files/quest_flow_template.dialogue" id="1_dlg"]
+[ext_resource type="Script" uid="uid://btw4jkooueh6l" path="res://src/systems/quests/quest_requirements.gd" id="2_req"]
+[ext_resource type="Script" uid="uid://dv6le8sqlym2g" path="res://src/systems/quests/base_quest.gd" id="3_base"]
+
+[resource]
+script = ExtResource("3_base")
+quest_id = "quest_2_dugong_imbu"
+quest_name = "Mencari Dugong & Legenda Imbu"
+dialogue = ExtResource("1_dlg")
+items_needed = Array[ExtResource("2_req")]([])
+metadata/_custom_type_script = "uid://dv6le8sqlym2g"

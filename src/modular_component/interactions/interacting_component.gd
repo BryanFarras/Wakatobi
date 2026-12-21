@@ -62,6 +62,10 @@ func _update_closest() -> void:
 
 	_set_closest(_nearby[0])
 
+func has_nearby_interactable() -> bool:
+	return _closest != null
+
+
 func _set_closest(interactable: Area2D) -> void:
 	if _closest == interactable:
 		return
@@ -70,5 +74,6 @@ func _set_closest(interactable: Area2D) -> void:
 	if _closest == null:
 		label.hide()
 	else:
-		label.text = "E  %s" % _closest.get_prompt()
+		var prefix := "TAP" if (TouchInputManager and TouchInputManager.is_touch_enabled()) else "E"
+		label.text = "%s  %s" % [prefix, _closest.get_prompt()]
 		label.show()

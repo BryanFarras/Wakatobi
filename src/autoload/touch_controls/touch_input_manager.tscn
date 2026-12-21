@@ -1,0 +1,322 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/autoload/touch_controls/touch_input_manager.gd" id="1_mgr"]
+[ext_resource type="Script" path="res://src/autoload/touch_controls/virtual_joystick.gd" id="2_joy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_action"]
+bg_color = Color(0.133333, 0.419608, 0.580392, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.956863, 0.921569, 0.85098, 0.9)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_interact"]
+bg_color = Color(0.768627, 0.54902, 0.168627, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.956863, 0.921569, 0.85098, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_util"]
+bg_color = Color(0.0627451, 0.12549, 0.196078, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847059, 0.65098, 0.282353, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.054902, 0.105882, 0.160784, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.847059, 0.65098, 0.282353, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[node name="TouchInputManager" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_mgr")
+
+[node name="ControlsRoot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeMargin" type="MarginContainer" parent="ControlsRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="HUDLayout" type="Control" parent="ControlsRoot/SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopRightBar" type="HBoxContainer" parent="ControlsRoot/SafeMargin/HUDLayout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_bottom = 48.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="BtnInventory" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/TopRightBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_util")
+text = "Tas"
+
+[node name="BtnJournal" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/TopRightBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_util")
+text = "Jurnal"
+
+[node name="BtnMenu" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/TopRightBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_util")
+text = "Menu"
+
+[node name="VirtualJoystick" type="Control" parent="ControlsRoot/SafeMargin/HUDLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -188.0
+offset_right = 188.0
+offset_bottom = -8.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="ExplorationRight" type="Control" parent="ControlsRoot/SafeMargin/HUDLayout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -190.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnWind" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/ExplorationRight"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 112.0
+offset_bottom = 78.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Angin"
+
+[node name="BtnMount" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/ExplorationRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(94, 58)
+layout_mode = 0
+offset_left = 140.0
+offset_top = 12.0
+offset_right = 234.0
+offset_bottom = 70.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Sepeda"
+
+[node name="BtnSprint" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/ExplorationRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 58)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 112.0
+offset_right = 124.0
+offset_bottom = 170.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Lari"
+
+[node name="BtnInteract" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/ExplorationRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 74)
+layout_mode = 0
+offset_left = 136.0
+offset_top = 96.0
+offset_right = 238.0
+offset_bottom = 170.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_interact")
+text = "Interaksi"
+
+[node name="DivingRight" type="Control" parent="ControlsRoot/SafeMargin/HUDLayout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -190.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnSurface" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/DivingRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 52)
+layout_mode = 0
+offset_left = 120.0
+offset_top = 12.0
+offset_right = 238.0
+offset_bottom = 64.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_util")
+text = "Permukaan"
+
+[node name="BtnDiveDash" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/DivingRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 58)
+layout_mode = 0
+offset_left = 28.0
+offset_top = 112.0
+offset_right = 120.0
+offset_bottom = 170.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Dash"
+
+[node name="BtnDiveInteract" type="Button" parent="ControlsRoot/SafeMargin/HUDLayout/DivingRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 74)
+layout_mode = 0
+offset_left = 134.0
+offset_top = 96.0
+offset_right = 238.0
+offset_bottom = 170.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_interact")
+text = "Interaksi"
+
+[node name="PauseModal" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="PauseModal"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -130.0
+offset_right = 170.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="PauseModal/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PauseModal/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 1)
+theme_override_font_sizes/font_size = 22
+text = "Jeda Permainan"
+horizontal_alignment = 1
+
+[node name="BtnResume" type="Button" parent="PauseModal/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Lanjutkan"
+
+[node name="BtnSaveGame" type="Button" parent="PauseModal/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_action")
+text = "Simpan Progres"
+
+[node name="BtnMainMenu" type="Button" parent="PauseModal/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_util")
+text = "Ke Menu Utama"

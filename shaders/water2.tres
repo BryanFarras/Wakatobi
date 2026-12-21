@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://biqmu40owvua3"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://biqmu40owvua3"]
 
 [ext_resource type="Shader" uid="uid://bjxxu3gumlpya" path="res://shaders/waterEffect.gdshader" id="1_23c3a"]
 

@@ -86,8 +86,11 @@ func _physics_process(delta: float) -> void:
 		_show_alert("Mendarat (Turun dari Kayak)")
 		velocity = Vector2.ZERO
 		
-	# 3. Get direction input (8-Way WASD / Arrows)
+	# 3. Get direction input (8-Way WASD / Arrows + Virtual Joystick)
 	var input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var touch_dir = TouchInputManager.get_move_vector() if TouchInputManager else Vector2.ZERO
+	if touch_dir.length_squared() > input_dir.length_squared():
+		input_dir = touch_dir
 	
 	# 4. Handle Visual Flipping based on X input
 	if input_dir.x < 0:
@@ -179,8 +182,11 @@ func _update_visual_rotations(delta: float) -> void:
 		visuals_kayak.rotation = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") or (event is InputEventKey and event.pressed and event.keycode == KEY_M):
+	if event.is_action_pressed("interact") or event.is_action_pressed("toggle_mount") or (event is InputEventKey and event.pressed and event.keycode == KEY_M):
 		_toggle_mount()
+	elif event.is_action_pressed("rotate_wind"):
+		wind_vector = wind_vector.rotated(PI / 4.0)
+		_show_alert("Arah angin diputar!")
 	elif event is InputEventKey and event.pressed:
 		if event.keycode == KEY_R:
 			# Rotate wind direction by 45 degrees clockwise

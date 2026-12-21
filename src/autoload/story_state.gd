@@ -28,6 +28,41 @@ func reset() -> void:
 	flags.clear()
 	variables.clear()
 
+const SAVE_PATH := "user://wakatobi_save.json"
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func save_game(scene_path: String = "res://src/world/school/class_2A.tscn", spawn_pos: Vector2 = Vector2(415, 256)) -> bool:
+	var payload := {
+		"scene_path": scene_path,
+		"spawn_x": spawn_pos.x,
+		"spawn_y": spawn_pos.y,
+		"flags": flags,
+		"variables": variables,
+	}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(JSON.stringify(payload, "\t"))
+	return true
+
+
+func load_game() -> Dictionary:
+	if not has_save():
+		return {}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return {}
+	var parsed = JSON.parse_string(file.get_as_text())
+	if not (parsed is Dictionary):
+		return {}
+	load_state(parsed)
+	return parsed
+
+
 func get_state() -> Dictionary:
 	return {
 		"flags": flags,

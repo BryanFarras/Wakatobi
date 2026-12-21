@@ -1,0 +1,248 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/minigames/kayak_chase/kayak_chase_minigame.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dnluwiiah1wnt" path="res://shaders/water3.gdshader" id="2_water"]
+[ext_resource type="Texture2D" path="res://assets/textures/vehicles/kayak_sprite.png" id="3_kayak"]
+[ext_resource type="Texture2D" path="res://assets/textures/vehicles/perahu_pemburu.png" id="4_poacher"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sea"]
+shader = ExtResource("2_water")
+shader_parameter/WATER_COL = Color(0.12, 0.44, 0.62, 1)
+shader_parameter/WATER2_COL = Color(0.08, 0.32, 0.49, 1)
+shader_parameter/FOAM_COL = Color(0.62, 0.9, 0.98, 1)
+shader_parameter/distortion_speed = 2.6
+shader_parameter/tile = Vector2(2, 2)
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0.0627451, 0.12549, 0.196078, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847059, 0.65098, 0.282353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.133333, 0.419608, 0.580392, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847059, 0.65098, 0.282353, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boost"]
+bg_color = Color(0.768627, 0.54902, 0.168627, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.956863, 0.921569, 0.85098, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="KayakChaseMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="OceanBg" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_sea")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopHud" type="PanelContainer" parent="SafeMargin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="HudRow" type="HBoxContainer" parent="SafeMargin/VBox/TopHud"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeartsLabel" type="Label" parent="SafeMargin/VBox/TopHud/HudRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.921569, 0.85098, 1)
+theme_override_font_sizes/font_size = 16
+text = "Stamina: ♥ ♥ ♥"
+
+[node name="ProgressWrap" type="VBoxContainer" parent="SafeMargin/VBox/TopHud/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusLabel" type="Label" parent="SafeMargin/VBox/TopHud/HudRow/ProgressWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.847059, 0.65098, 0.282353, 1)
+theme_override_font_sizes/font_size = 14
+text = "Kejar perahu pemburu di Teluk Sombu!"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="SafeMargin/VBox/TopHud/HudRow/ProgressWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+value = 15.0
+
+[node name="BtnCancel" type="Button" parent="SafeMargin/VBox/TopHud/HudRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Batal"
+
+[node name="PlayArea" type="Control" parent="SafeMargin/VBox"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PoacherBoat" type="TextureRect" parent="SafeMargin/VBox/PlayArea"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(144, 96)
+layout_mode = 0
+offset_left = 540.0
+offset_top = 36.0
+offset_right = 684.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("4_poacher")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerKayak" type="TextureRect" parent="SafeMargin/VBox/PlayArea"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(72, 96)
+layout_mode = 0
+offset_left = 580.0
+offset_top = 380.0
+offset_right = 652.0
+offset_bottom = 476.0
+mouse_filter = 2
+texture = ExtResource("3_kayak")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomControls" type="HBoxContainer" parent="SafeMargin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BtnLeft" type="Button" parent="SafeMargin/VBox/BottomControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 62)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "◀"
+
+[node name="BtnRight" type="Button" parent="SafeMargin/VBox/BottomControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 62)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "▶"
+
+[node name="Spacer" type="Control" parent="SafeMargin/VBox/BottomControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BtnBoost" type="Button" parent="SafeMargin/VBox/BottomControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 62)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_boost")
+text = "DAYUNG CEPAT!"
+
+[node name="RetryModal" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -105.0
+offset_right = 180.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="VBox" type="VBoxContainer" parent="RetryModal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Msg" type="Label" parent="RetryModal/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Perahu pemburu menjauh karena menabrak rintangan! Coba kejar lagi?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnRetry" type="Button" parent="RetryModal/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_boost")
+text = "Coba Lagi"
+
+[node name="BtnAbort" type="Button" parent="RetryModal/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Kembali"
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Player"

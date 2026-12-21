@@ -10,3 +10,13 @@ script = ExtResource("1_5agom")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 2
+stretch_mode = 5
+
+[node name="FallbackLabel" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

@@ -30,12 +30,28 @@ func _ready() -> void:
 		line_renderer.width = 2.0
 		line_renderer.default_color = Color(0.9, 0.9, 0.9, 0.7)
 
+func _get_level() -> Node:
+	var p := get_parent()
+	while p != null:
+		if p.has_method("trigger_major_fish_transition") or p.has_method("update_status_label"):
+			return p
+		p = p.get_parent()
+	return get_tree().current_scene
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_hook_active:
 		return
-	if event is InputEventMouseMotion:
+	if event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		target_x = (get_canvas_transform().affine_inverse() * (event as InputEventScreenTouch).position).x
+	elif event is InputEventScreenDrag:
+		target_x = (get_canvas_transform().affine_inverse() * (event as InputEventScreenDrag).position).x
+	elif event is InputEventMouseMotion:
 		if abs(event.relative.x) > 0.1:
-			target_x = get_global_mouse_position().x
+			var vp := get_viewport()
+			if vp:
+				target_x = (get_canvas_transform().affine_inverse() * vp.get_mouse_position()).x
+			else:
+				target_x = get_global_mouse_position().x
 
 func _physics_process(delta: float) -> void:
 	if not is_hook_active:
@@ -44,10 +60,13 @@ func _physics_process(delta: float) -> void:
 	# 1. Automatic sinking
 	global_position.y += sink_speed * delta
 	
-	# 2. Steerable X-axis
-	var input_dir = Input.get_axis("ui_left", "ui_right")
-	if input_dir != 0.0:
-		# Keyboard steering
+	# 2. Steerable X-axis (keyboard + virtual joystick + touch drag)
+	var input_dir := Input.get_axis("ui_left", "ui_right")
+	var touch_x := TouchInputManager.get_move_vector().x if TouchInputManager else 0.0
+	if absf(touch_x) > absf(input_dir):
+		input_dir = touch_x
+	if absf(input_dir) > 0.01:
+		# Keyboard / joystick steering
 		global_position.x += input_dir * (steer_speed * 100.0) * delta
 		target_x = global_position.x
 	else:
@@ -95,7 +114,7 @@ func _on_fish_hooked(fish: Area2D) -> void:
 	fish.set_deferred("position", Vector2.ZERO)
 	
 	# Call level controller's transition method
-	var level = get_tree().current_scene
+	var level = _get_level()
 	if level and level.has_method("trigger_major_fish_transition"):
 		level.trigger_major_fish_transition(item_id)
 	else:
@@ -108,7 +127,8 @@ func _on_fish_hooked(fish: Area2D) -> void:
 			elif item_id == "ikan_kakap": difficulty = 1.1
 			elif item_id == "ikan_kakaktua": difficulty = 1.8
 			gameplay_manager.start_fishing(difficulty, item_id)
-		level.queue_free()
+		if level and level != get_tree().current_scene:
+			level.queue_free()
 
 func _reset_hook() -> void:
 	global_position.y = 50.0
@@ -119,11 +139,11 @@ func _reset_hook() -> void:
 	_show_status_message("Turunkan kail... Hindari sampah, cari Ikan Kakaktua!")
 
 func _show_status_message(msg: String) -> void:
-	var level = get_tree().current_scene
+	var level = _get_level()
 	if level and level.has_method("update_status_label"):
 		level.update_status_label(msg)
 
 func _show_status_alert(msg: String) -> void:
-	var level = get_tree().current_scene
+	var level = _get_level()
 	if level and level.has_method("show_hud_alert"):
 		level.show_hud_alert(msg)

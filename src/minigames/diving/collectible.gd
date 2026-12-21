@@ -1,5 +1,7 @@
 extends Interactable
 
+## Optional explicit inventory ID (falls back to snake_case of item_name)
+@export var item_id: String = ""
 ## Name of the collectible item
 @export var item_name: String = "Sea Shell"
 ## Cargo weight added to player when collected (kg)
@@ -29,10 +31,16 @@ func _on_interact() -> void:
 				break
 	
 	if player != null and player.has_method("add_cargo_weight"):
-		# Add weight and score to the player
-		player.add_cargo_weight(weight)
-		if player.has_method("add_score"):
-			player.add_score(value)
+		var resolved_id := item_id.strip_edges()
+		if resolved_id.is_empty():
+			resolved_id = item_name.to_lower().replace(" ", "_")
+		if player.has_method("record_collected_item"):
+			player.record_collected_item(resolved_id, item_name, weight, value)
+		else:
+			# Add weight and score to the player
+			player.add_cargo_weight(weight)
+			if player.has_method("add_score"):
+				player.add_score(value)
 		
 		# Deactivate interactable
 		_active = false

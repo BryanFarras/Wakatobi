@@ -50,6 +50,28 @@ func erase(item_name:String) -> void:
 func has_item(id: String) -> bool:
 	return slots.any(func(s): return s != null and s.id == id)
 
+## Hitung jumlah item dengan id tertentu di inventory.
+func get_item_count(id: String) -> int:
+	var count := 0
+	for s in slots:
+		if s != null and s.id == id:
+			count += 1
+	return count
+
+## Kosongkan seluruh slot inventory dengan aman.
+func clear_all() -> void:
+	slots.resize(MAX_SLOTS)
+	slots.fill(null)
+	changed.emit()
+
+## Kembalikan daftar semua ID item yang ada di inventory.
+func get_all_item_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for s in slots:
+		if s != null:
+			ids.append(s.id)
+	return ids
+
 # -------------------------------------------------------
 # Internal
 # -------------------------------------------------------

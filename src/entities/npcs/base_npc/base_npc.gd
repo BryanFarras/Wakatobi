@@ -306,7 +306,7 @@ func mulai_dialog():
 		sprite.play("idle_" + previous_direction)
 
 func _on_interaksi_body_shape_entered(_body_rid, body, _body_shape_index, _local_shape_index):
-	if body.name == "Player":
+	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = true
 		if touch_trigger and not is_talking:
 			mulai_dialog()
@@ -314,6 +314,6 @@ func _on_interaksi_body_shape_entered(_body_rid, body, _body_shape_index, _local
 			interact_label.show()
 
 func _on_interaksi_body_shape_exited(_body_rid, body, _body_shape_index, _local_shape_index):
-	if body.name == "Player":
+	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = false
 		interact_label.hide()

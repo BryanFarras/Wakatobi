@@ -1,5 +1,8 @@
 extends Node2D
 
+signal fish_hooked(item_id: String, difficulty: float)
+signal pre_fishing_cancelled
+
 @export_group("Spawning Config")
 ## Pre-packaged Fish Scene or base Area2D template
 @export var fish_scene_path: String = "res://src/minigames/fishing/fish_behavior.tscn"
@@ -32,6 +35,12 @@ var max_camera_y: float = 1500.0
 
 # Alarm/alert fade
 var alert_fade_timer: float = 0.0
+var managed_by_gameplay_manager: bool = false
+var _transition_started: bool = false
+
+func configure(custom_spawn_counts: Dictionary) -> void:
+	if not custom_spawn_counts.is_empty():
+		spawn_counts = custom_spawn_counts.duplicate()
 
 func _ready() -> void:
 	# Hide flash transition screen
@@ -42,10 +51,38 @@ func _ready() -> void:
 	if alert_label:
 		alert_label.text = ""
 		
+	# Add cancel button to HUD for seamless exit
+	var hud = get_node_or_null("HUD")
+	if hud and not hud.has_node("BtnCancelPreFishing"):
+		var cancel_btn = Button.new()
+		cancel_btn.name = "BtnCancelPreFishing"
+		cancel_btn.text = "Batal [ESC]"
+		cancel_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		cancel_btn.offset_left = -130
+		cancel_btn.offset_top = 20
+		cancel_btn.offset_right = -20
+		cancel_btn.offset_bottom = 56
+		cancel_btn.pressed.connect(_cancel_pre_fishing)
+		hud.add_child(cancel_btn)
+		
 	# Populate fish
 	_spawn_all_fish()
 	
 	update_status_label("Turunkan kail..., cari Ikan Kakaktua!")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _transition_started and event.is_action_pressed("ui_cancel"):
+		_cancel_pre_fishing()
+		get_viewport().set_input_as_handled()
+
+func _cancel_pre_fishing() -> void:
+	if _transition_started:
+		return
+	_transition_started = true
+	pre_fishing_cancelled.emit()
+	if not managed_by_gameplay_manager and get_tree().current_scene == self:
+		# Standalone mode: nothing else to close
+		pass
 
 func _physics_process(delta: float) -> void:
 	# 1. Camera Vertical Tracking following Hook Y position
@@ -168,6 +205,9 @@ func show_hud_alert(msg: String) -> void:
 
 ## Triggers camera shake, screen flash, and calls GameplayManager.start_fishing
 func trigger_major_fish_transition(item_id: String) -> void:
+	if _transition_started:
+		return
+	_transition_started = true
 	# Define difficulty and visuals based on item_id
 	var difficulty: float = 1.0
 	var alert_msg: String = "IKAN TERSANGKUT!"
@@ -208,14 +248,17 @@ func trigger_major_fish_transition(item_id: String) -> void:
 	# 4. Wait for visual drama to finish, then transition into reel minigame
 	await get_tree().create_timer(1.5).timeout
 	
-	var gameplay_manager = get_node_or_null("/root/GameplayManager")
-	if gameplay_manager:
-		var reward_id = item_id
-		if reward_id == "ikan_kakatua":
-			reward_id = "ikan_kakaktua"
-		gameplay_manager.start_fishing(difficulty, reward_id)
-		
-	queue_free()
+	var reward_id = item_id
+	if reward_id == "ikan_kakatua":
+		reward_id = "ikan_kakaktua"
+	if managed_by_gameplay_manager:
+		fish_hooked.emit(reward_id, difficulty)
+	else:
+		var gameplay_manager = get_node_or_null("/root/GameplayManager")
+		if gameplay_manager:
+			gameplay_manager.start_fishing(difficulty, reward_id)
+		if get_tree().current_scene != self:
+			queue_free()
 
 ## Triggers floating catch notifications or small visual feedback when capturing bonus fish
 func show_bonus_catch_effect(fish_name: String, pos: Vector2) -> void:

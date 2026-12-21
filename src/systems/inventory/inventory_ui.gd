@@ -17,7 +17,25 @@ const SLOT_SCENE := preload("res://src/systems/inventory/inventory_slot.tscn")
 func _ready() -> void:
 	_build_grid()
 	Inventory.changed.connect(_refresh)
+	_ensure_touch_close_button()
 	hide()
+
+
+func _ensure_touch_close_button() -> void:
+	var panel := get_node_or_null("Panel")
+	if panel and not panel.has_node("BtnCloseInventory"):
+		var btn := Button.new()
+		btn.name = "BtnCloseInventory"
+		btn.text = "Tutup"
+		btn.custom_minimum_size = Vector2(92, 44)
+		btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		btn.offset_left = -102
+		btn.offset_top = 8
+		btn.offset_right = -10
+		btn.offset_bottom = 52
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.pressed.connect(func(): TouchInputManager.trigger_action(&"inventory"))
+		panel.add_child(btn)
 
 func _build_grid() -> void:
 	for i in Inventory.MAX_SLOTS:

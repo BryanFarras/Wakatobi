@@ -11,16 +11,27 @@ var _player: CharacterBody2D = null
 var pending_direction: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	if scene.is_in_group("no_player_spawn"):
+		return
 	# Pastikan Player tidak ada di scene awal (bisa dihapus dari main scene)
-	if get_tree().current_scene.has_node("Player"):
+	if scene.has_node("Player"):
 		push_warning("PlayerManager: Player ditemukan di scene awal! Pastikan Player dihapus dari scene dan hanya di-instance lewat PlayerManager.")
-		_player = get_tree().current_scene.get_node("Player") as CharacterBody2D
+		_player = scene.get_node("Player") as CharacterBody2D
 	
-	if get_tree().current_scene.has_node("SpawnPoint"):
-		var spawn_point := get_tree().current_scene.get_node("SpawnPoint") as Node2D
-		spawn(get_tree().current_scene, spawn_point.global_position)
+	if scene.has_node("SpawnPoint"):
+		var spawn_point := scene.get_node("SpawnPoint") as Node2D
+		spawn(scene, spawn_point.global_position)
 	else:
-		push_warning("PlayerManager: SpawnPoint tidak ditemukan di scene '%s'!" % get_tree().current_scene.name)
+		push_warning("PlayerManager: SpawnPoint tidak ditemukan di scene '%s'!" % scene.name)
+
+
+func despawn_player() -> void:
+	if is_instance_valid(_player):
+		_player.queue_free()
+	_player = null
 # -------------------------------------------------------
 # Public API
 # -------------------------------------------------------

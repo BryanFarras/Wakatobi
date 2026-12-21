@@ -3,7 +3,7 @@
 class_name CommandShowText
 extends EventCommand
 
-enum npc_selection { none, player, nelayan_1, nelayan_2, tetua_desa}
+enum npc_selection { none, player, nelayan_1, nelayan_2, tetua_desa, wa_ode, ibu_wa_ode, kakek_asing, wambuliga, imbu }
 
 @export var character_name: String = "NPC"
 @export_multiline var text: String = ""
@@ -16,12 +16,19 @@ func execute() -> Signal:
 	if text.strip_edges().is_empty():
 		return Engine.get_main_loop().process_frame
 
+	var player_name := str(StoryState.get_variable("player_name", "Player"))
+	if player_name.strip_edges().is_empty():
+		player_name = "Player"
+
+	var resolved_char_name := character_name.replace("{player_name}", player_name).strip_edges()
+	var resolved_text := text.replace("{player_name}", player_name)
+
 	var raw_dialogue_text = ""
-	if character_name.strip_edges().is_empty():
-		raw_dialogue_text = text
+	if resolved_char_name.is_empty():
+		raw_dialogue_text = resolved_text
 	else:
-		var lines = text.split("\n")
-		var name_prefix = character_name.strip_edges() + ": "
+		var lines = resolved_text.split("\n")
+		var name_prefix = resolved_char_name + ": "
 		var formatted_lines = []
 		for line in lines:
 			var clean_line = line.strip_edges()
@@ -57,8 +64,8 @@ func execute() -> Signal:
 			var left_char_name = left_key.capitalize()
 			var right_char_name = right_key.capitalize()
 
-			var is_left_speaking = left_portrait != npc_selection.none and (character_name.to_lower() == left_char_name.to_lower() or character_name.to_lower() == left_key.to_lower())
-			var is_right_speaking = right_portrait != npc_selection.none and (character_name.to_lower() == right_char_name.to_lower() or character_name.to_lower() == right_key.to_lower())
+			var is_left_speaking = left_portrait != npc_selection.none and (resolved_char_name.to_lower() == left_char_name.to_lower() or resolved_char_name.to_lower() == left_key.to_lower() or (left_key == "player" and resolved_char_name == player_name))
+			var is_right_speaking = right_portrait != npc_selection.none and (resolved_char_name.to_lower() == right_char_name.to_lower() or resolved_char_name.to_lower() == right_key.to_lower() or (right_key == "player" and resolved_char_name == player_name))
 
 			if left_is_visible and right_is_visible:
 				if is_left_speaking:
