@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dtlnvije7q56j"]
+
+[ext_resource type="PackedScene" uid="uid://o2gk0ddt4a6f" path="res://3D/Wa_Ode_House.blend" id="1_53w73"]
+[ext_resource type="PackedScene" uid="uid://bedewuh5no0yr" path="res://3D/Wakatobi_Bay_Town.blend" id="2_yh2kh"]
+
+[node name="Node3D" type="Node3D" unique_id=308958650]
+
+[node name="Wa_Ode_House" parent="." unique_id=744576938 instance=ExtResource("1_53w73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.122931, 0, -1.7453084)
+visible = false
+
+[node name="Wakatobi_Bay_Town" parent="." unique_id=1893051817 instance=ExtResource("2_yh2kh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4502964, 0, -0.17163563)
+visible = false
