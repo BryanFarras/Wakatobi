@@ -13,6 +13,26 @@ const FLOOR_MESH_NAMES := [
 	"Stairs_SE_Lower_Beach",
 ]
 
+const BUILDING_MESH_NAMES := [
+	"Beach_Cottage_Double",
+	"Beach_House_Tan",
+	"NW_Road_Timber_Fence",
+	"Stilt_East_Grand_Blue",
+	"Stilt_East_Longhouse",
+	"Stilt_Market",
+	"Stilt_NMidE_Back_Rose",
+	"Stilt_NMidW_Back_Tan",
+	"Stilt_NW_Back_Blue",
+	"Stilt_SMidE_Front_Wood",
+	"Stilt_SMidW_Front_Blue",
+	"Stilt_SW_Front_Tan",
+	"Stilt_Waterfront_Restaurant",
+	"Upper_Blue_TownHall",
+	"Upper_NW_Utility",
+	"Upper_Pink_Villa",
+	"Upper_Timber_Cabin",
+]
+
 # Fallback sRGB colors matching Blender procedural materials in case .blend is saved with procedural nodes
 const MATERIAL_FALLBACK_COLORS := {
 	"Mat_Boat_Hull": Color(0.7611, 0.6139, 0.4553, 1.0),
@@ -71,8 +91,9 @@ func _process_node(node: Node, root_owner: Node) -> void:
 						if sm.albedo_color.is_equal_approx(Color.WHITE):
 							sm.albedo_color = MATERIAL_FALLBACK_COLORS[mname]
 
-			# Bake floor/ground trimesh StaticBody3D directly into the imported .blend scene
-			if FLOOR_MESH_NAMES.has(String(mi.name)) and not _has_static_body_child(mi):
+			# Bake floor/ground and building wall trimesh StaticBody3D directly into the imported .blend scene
+			var mesh_node_name := String(mi.name)
+			if (FLOOR_MESH_NAMES.has(mesh_node_name) or BUILDING_MESH_NAMES.has(mesh_node_name)) and not _has_static_body_child(mi):
 				mi.create_trimesh_collision()
 				for child in mi.get_children():
 					if child is StaticBody3D:

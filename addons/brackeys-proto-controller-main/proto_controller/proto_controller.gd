@@ -1,7 +1,14 @@
-# ProtoController v1.0 by Brackeys (Adapted for 3rd-Person Isometric)
+# ProtoController v1.0 by Brackeys (Adapted for Fixed 3rd-Person Isometric)
 # CC0 License
 
 extends CharacterBody3D
+
+enum MovementAlignment {
+	## W/S/A/D move Up/Down/Left/Right on screen; diagonals move along the 45° isometric grid axes.
+	SCREEN_RELATIVE,
+	## Single keys W/S/A/D move directly along the 45° diagonal isometric world axes (N/S/W/E).
+	ISOMETRIC_DIAGONAL_AXES,
+}
 
 ## Can we move around?
 @export var can_move : bool = true
@@ -24,14 +31,16 @@ extends CharacterBody3D
 ## How fast do we freefly?
 @export var freefly_speed : float = 25.0
 ## How quickly the facing indicator rotates toward movement direction.
-@export var turn_speed : float = 18.0
+@export var turn_speed : float = 20.0
 
 @export_group("Isometric Camera")
+## Keep camera locked at a fixed isometric angle (disables mouse rotation).
+@export var fixed_camera_angle : bool = true
 ## Toggle true orthographic projection vs TOEM-style low-FOV isometric perspective.
 @export var use_orthographic : bool = false
-## Downward tilt angle in degrees (classic isometric/TOEM is around -35 to -38).
-@export_range(-80.0, -15.0, 0.5) var camera_pitch_degrees : float = -36.0
-## Horizontal diagonal angle in degrees (-45 views North-East across the bay & cliffs).
+## Downward tilt angle in degrees (-35.264 is true mathematical isometric pitch).
+@export_range(-80.0, -15.0, 0.001) var camera_pitch_degrees : float = -35.264
+## Horizontal diagonal angle in degrees (-45 views North-East at an exact 45° isometric angle).
 @export_range(-180.0, 180.0, 1.0) var camera_yaw_degrees : float = -45.0
 ## Distance from character pivot in perspective mode.
 @export_range(8.0, 60.0, 0.5) var camera_distance : float = 26.0
@@ -44,21 +53,13 @@ extends CharacterBody3D
 ## Exponential smoothing factor for camera follow (0 = instant lock).
 @export_range(0.0, 30.0, 0.5) var camera_follow_smoothing : float = 12.0
 
-@export_group("Camera Mouse Controls")
-## Hold Right Mouse Button and drag to orbit/rotate camera.
-@export var allow_right_click_rotate : bool = true
-## Also tilt vertical pitch when dragging up/down with Right Mouse Button.
-@export var allow_pitch_tilt : bool = true
-## Mouse rotation sensitivity in degrees per pixel.
-@export_range(0.05, 1.5, 0.01) var mouse_rotate_sensitivity : float = 0.25
-## Minimum (steepest top-down) pitch angle in degrees.
-@export_range(-85.0, -20.0, 0.5) var min_pitch_degrees : float = -70.0
-## Maximum (shallowest) pitch angle in degrees.
-@export_range(-70.0, -10.0, 0.5) var max_pitch_degrees : float = -20.0
-## Capture & hide mouse cursor while holding right-click so dragging never hits screen edges.
-@export var capture_mouse_on_rotate : bool = true
-## Smoothing factor for camera rotation and zoom (0 = instant).
-@export_range(0.0, 35.0, 0.5) var camera_control_smoothing : float = 18.0
+@export_group("Isometric Movement")
+## Snap movement direction to exact 45° increments (8-directional isometric movement).
+@export var snap_movement_to_45_degrees : bool = true
+## How WASD maps onto the fixed 45° isometric camera.
+@export var movement_alignment : MovementAlignment = MovementAlignment.SCREEN_RELATIVE
+
+@export_group("Camera Zoom & Optional Orbit")
 ## Scroll mouse wheel to zoom in or out.
 @export var allow_mouse_wheel_zoom : bool = true
 ## Zoom step per mouse wheel notch (meters in perspective, size units in orthographic).
@@ -71,6 +72,20 @@ extends CharacterBody3D
 @export_range(3.0, 25.0, 0.5) var min_ortho_size : float = 5.0
 ## Farthest orthographic size.
 @export_range(10.0, 60.0, 0.5) var max_ortho_size : float = 35.0
+## Smoothing factor for camera zoom (0 = instant).
+@export_range(0.0, 35.0, 0.5) var camera_control_smoothing : float = 18.0
+## Hold Right Mouse Button to rotate camera (ignored while fixed_camera_angle is true).
+@export var allow_right_click_rotate : bool = false
+## Also tilt vertical pitch when dragging up/down with Right Mouse Button.
+@export var allow_pitch_tilt : bool = false
+## Mouse rotation sensitivity in degrees per pixel.
+@export_range(0.05, 1.5, 0.01) var mouse_rotate_sensitivity : float = 0.25
+## Minimum (steepest top-down) pitch angle in degrees.
+@export_range(-85.0, -20.0, 0.5) var min_pitch_degrees : float = -70.0
+## Maximum (shallowest) pitch angle in degrees.
+@export_range(-70.0, -10.0, 0.5) var max_pitch_degrees : float = -20.0
+## Capture & hide mouse cursor while holding right-click.
+@export var capture_mouse_on_rotate : bool = true
 
 @export_group("Direction Arrow")
 ## Show the 3D arrow showing facing / movement direction.
@@ -104,7 +119,7 @@ var _arrow_material : StandardMaterial3D
 var _is_rotating_camera : bool = false
 var _saved_mouse_pos : Vector2 = Vector2.ZERO
 var _target_yaw_degrees : float = -45.0
-var _target_pitch_degrees : float = -36.0
+var _target_pitch_degrees : float = -35.264
 var _target_distance : float = 26.0
 var _target_ortho_size : float = 11.5
 
@@ -131,7 +146,6 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# Ensure releasing Right Mouse Button always exits camera rotation even over UI controls
 	if _is_rotating_camera and event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_RIGHT and not mb.pressed:
@@ -139,16 +153,16 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var can_orbit := (not fixed_camera_angle) and allow_right_click_rotate
+
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		# Right mouse hold to rotate camera
-		if allow_right_click_rotate and mb.button_index == MOUSE_BUTTON_RIGHT:
+		if can_orbit and mb.button_index == MOUSE_BUTTON_RIGHT:
 			if mb.pressed:
 				_start_camera_rotation()
 			else:
 				_stop_camera_rotation()
 
-		# Mouse wheel to zoom in / out
 		elif allow_mouse_wheel_zoom and mb.pressed:
 			var step_factor := mb.factor if mb.factor > 0.0 else 1.0
 			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -162,7 +176,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					_target_distance = clampf(_target_distance + zoom_step * step_factor, min_zoom_distance, max_zoom_distance)
 
-	elif _is_rotating_camera and allow_right_click_rotate and event is InputEventMouseMotion:
+	elif _is_rotating_camera and can_orbit and event is InputEventMouseMotion:
 		var mm := event as InputEventMouseMotion
 		_target_yaw_degrees -= mm.relative.x * mouse_rotate_sensitivity
 		if allow_pitch_tilt:
@@ -181,8 +195,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	# Release capture if right mouse button was released while unfocused
-	if _is_rotating_camera and DisplayServer.get_name() != "headless" and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if fixed_camera_angle and _is_rotating_camera:
+		_stop_camera_rotation()
+	elif _is_rotating_camera and DisplayServer.get_name() != "headless" and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		_stop_camera_rotation()
 	_update_camera_orbit_and_zoom(delta)
 
@@ -192,7 +207,7 @@ func _physics_process(delta: float) -> void:
 	if can_move:
 		input_dir = Input.get_vector(input_left, input_right, input_forward, input_back)
 
-	var move_dir := _get_camera_relative_move_dir(input_dir)
+	var move_dir := _get_isometric_move_dir(input_dir)
 	var is_moving := move_dir.length_squared() > 0.0001
 
 	if is_moving:
@@ -224,7 +239,7 @@ func _physics_process(delta: float) -> void:
 	# Apply desired movement to velocity
 	if can_move:
 		if is_moving:
-			var input_strength := clampf(input_dir.length(), 0.0, 1.0)
+			var input_strength := 1.0 if snap_movement_to_45_degrees else clampf(input_dir.length(), 0.0, 1.0)
 			velocity.x = facing_direction.x * move_speed * input_strength
 			velocity.z = facing_direction.z * move_speed * input_strength
 		else:
@@ -255,7 +270,7 @@ func _stop_camera_rotation() -> void:
 
 
 func _configure_isometric_camera(snap_immediately: bool = false) -> void:
-	# Decouple camera rig transform from character body so camera holds a steady world isometric angle
+	# Decouple camera rig transform from character body so camera holds a fixed world isometric angle
 	head.top_level = true
 	head.rotation = Vector3(deg_to_rad(camera_pitch_degrees), deg_to_rad(camera_yaw_degrees), 0.0)
 	if snap_immediately:
@@ -278,17 +293,23 @@ func _apply_camera_projection() -> void:
 
 
 func _update_camera_orbit_and_zoom(delta: float) -> void:
+	if fixed_camera_angle:
+		_target_yaw_degrees = camera_yaw_degrees
+		_target_pitch_degrees = camera_pitch_degrees
+
 	if camera_control_smoothing <= 0.0:
-		camera_yaw_degrees = _target_yaw_degrees
-		camera_pitch_degrees = _target_pitch_degrees
+		if not fixed_camera_angle:
+			camera_yaw_degrees = _target_yaw_degrees
+			camera_pitch_degrees = _target_pitch_degrees
 		camera_distance = _target_distance
 		camera_ortho_size = _target_ortho_size
 	else:
 		var weight := 1.0 - exp(-camera_control_smoothing * delta)
-		var yaw_rad := lerp_angle(deg_to_rad(camera_yaw_degrees), deg_to_rad(_target_yaw_degrees), weight)
-		camera_yaw_degrees = rad_to_deg(yaw_rad)
-		_target_yaw_degrees = rad_to_deg(wrapf(deg_to_rad(_target_yaw_degrees), -PI, PI))
-		camera_pitch_degrees = lerpf(camera_pitch_degrees, _target_pitch_degrees, weight)
+		if not fixed_camera_angle:
+			var yaw_rad := lerp_angle(deg_to_rad(camera_yaw_degrees), deg_to_rad(_target_yaw_degrees), weight)
+			camera_yaw_degrees = rad_to_deg(yaw_rad)
+			_target_yaw_degrees = rad_to_deg(wrapf(deg_to_rad(_target_yaw_degrees), -PI, PI))
+			camera_pitch_degrees = lerpf(camera_pitch_degrees, _target_pitch_degrees, weight)
 		camera_distance = lerpf(camera_distance, _target_distance, weight)
 		camera_ortho_size = lerpf(camera_ortho_size, _target_ortho_size, weight)
 
@@ -305,13 +326,31 @@ func _update_camera_follow(delta: float) -> void:
 		head.global_position = head.global_position.lerp(target_pos, weight)
 
 
-func _get_camera_relative_move_dir(input_dir: Vector2) -> Vector3:
+func _get_isometric_move_dir(input_dir: Vector2) -> Vector3:
 	if input_dir.length_squared() <= 0.0001:
 		return Vector3.ZERO
-	var cam_basis := head.global_basis
-	var cam_right := Vector3(cam_basis.x.x, 0.0, cam_basis.x.z).normalized()
-	var cam_back := Vector3(cam_basis.z.x, 0.0, cam_basis.z.z).normalized()
-	return (cam_right * input_dir.x + cam_back * input_dir.y).normalized()
+
+	var raw_dir: Vector3
+	if movement_alignment == MovementAlignment.ISOMETRIC_DIAGONAL_AXES:
+		# Rotate input 45° so single keys align directly with world axes (45° diagonals on screen)
+		var rot_input := input_dir.rotated(-PI / 4.0)
+		var yaw_rad := deg_to_rad(camera_yaw_degrees)
+		var cam_right := Vector3(cos(yaw_rad), 0.0, -sin(yaw_rad))
+		var cam_back := Vector3(sin(yaw_rad), 0.0, cos(yaw_rad))
+		raw_dir = (cam_right * rot_input.x + cam_back * rot_input.y).normalized()
+	else:
+		# Exact camera-relative XZ vectors derived directly from camera_yaw_degrees (zero matrix drift)
+		var yaw_rad := deg_to_rad(camera_yaw_degrees)
+		var cam_right := Vector3(cos(yaw_rad), 0.0, -sin(yaw_rad))
+		var cam_back := Vector3(sin(yaw_rad), 0.0, cos(yaw_rad))
+		raw_dir = (cam_right * input_dir.x + cam_back * input_dir.y).normalized()
+
+	if snap_movement_to_45_degrees:
+		var step := PI / 4.0 # Exact 45-degree increments
+		var snapped_angle := roundf(atan2(raw_dir.x, raw_dir.z) / step) * step
+		return Vector3(sin(snapped_angle), 0.0, cos(snapped_angle)).normalized()
+
+	return raw_dir
 
 
 func _setup_direction_arrow() -> void:
@@ -328,12 +367,9 @@ func _setup_direction_arrow() -> void:
 	if is_instance_valid(arrow_head):
 		arrow_head.material_override = _arrow_material
 
-	# Start facing camera-up (away from camera on XZ plane)
-	var initial_forward := -Vector3(
-		sin(deg_to_rad(camera_yaw_degrees)),
-		0.0,
-		cos(deg_to_rad(camera_yaw_degrees))
-	).normalized()
+	# Start facing camera-up (exact 45° away from camera on XZ plane)
+	var yaw_rad := deg_to_rad(camera_yaw_degrees)
+	var initial_forward := -Vector3(sin(yaw_rad), 0.0, cos(yaw_rad)).normalized()
 	if initial_forward.length_squared() > 0.001:
 		facing_direction = initial_forward
 		direction_pivot.rotation.y = atan2(-facing_direction.x, -facing_direction.z)
