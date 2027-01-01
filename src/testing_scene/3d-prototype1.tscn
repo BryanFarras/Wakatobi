@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cfhhads3ulrd7"]
+
+[ext_resource type="PackedScene" uid="uid://c1h83d4spboqa" path="res://3D/Wakatobi_Bay_Town_Test.blend" id="1_f7m2g"]
+[ext_resource type="Script" uid="uid://dxjft5nkp8i6n" path="res://src/testing_scene/3d_prototype1.gd" id="2_scene_script"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/brackeys-proto-controller-main/proto_controller/proto_controller.tscn" id="3_proto"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wktb1"]
+sky_top_color = Color(0.38, 0.62, 0.88, 1)
+sky_horizon_color = Color(0.76, 0.86, 0.94, 1)
+ground_bottom_color = Color(0.18, 0.24, 0.28, 1)
+ground_horizon_color = Color(0.68, 0.78, 0.84, 1)
+
+[sub_resource type="Sky" id="Sky_wktb1"]
+sky_material = SubResource("ProceduralSkyMaterial_wktb1")
+
+[sub_resource type="Environment" id="Environment_wktb1"]
+background_mode = 2
+sky = SubResource("Sky_wktb1")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.1
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.95
+tonemap_white = 1.2
+
+[node name="3dPrototype1" type="Node3D" unique_id=1357746915 groups=["no_player_spawn"]]
+script = ExtResource("2_scene_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1902448112]
+environment = SubResource("Environment_wktb1")
+
+[node name="ProtoController" parent="." unique_id=849201734 instance=ExtResource("3_proto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.25, -16.5)
+
+[node name="Wakatobi_Bay_Town_Test" parent="." unique_id=1143475791 instance=ExtResource("1_f7m2g")]
